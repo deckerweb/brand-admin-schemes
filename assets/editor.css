@@ -191,3 +191,31 @@ dialog.bas-workflow-dialog:not([open]){display:none!important}
 .bas-has-tooltip:hover .bas-login-tooltip,.bas-has-tooltip:focus .bas-login-tooltip{display:block}
 
 .bas-has-tooltip.bas-tooltip-dismissed .bas-login-tooltip{display:none!important}
+
+.bas-value-tools{display:inline-flex!important;align-items:center;gap:6px;max-width:100%;font-size:11px}
+.bas-field-change{font-size:10px;font-weight:600;color:#744600;white-space:normal}
+.bas-field-change[hidden]{display:none!important}
+.bas-value-reset{min-width:28px;min-height:28px;font-size:18px;text-decoration:none}
+.bas-field-changed{outline:1px dashed #9b6700;outline-offset:2px}
+.bas-login-media>div.bas-field-changed{outline-offset:4px}
+.bas-login-sliders .bas-value-tools{grid-column:1/-1}
+.bas-review-changes{display:block;font-size:12px;margin-top:3px;text-align:left}
+.bas-login-preview-tools select{font-size:12px;max-width:180px;min-height:34px}
+.bas-center-image{justify-self:start;width:auto}
+.bas-diagnostic-text{width:100%;min-height:260px;box-sizing:border-box;font-family:monospace}
+.bas-image-meta{grid-column:1/-1;min-width:0;font-size:11px;margin:3px 0}
+.bas-image-meta summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.bas-image-meta p{margin:5px 0;overflow-wrap:anywhere}
+.bas-source-diagnostics{margin-top:16px;font-size:12px}
+.bas-source-diagnostics summary{cursor:pointer;font-weight:600}
+.bas-source-diagnostics select{margin-top:10px;max-width:100%}
+.bas-network-update,.bas-draft-recovery{padding:12px 15px;border-left:3px solid #2271b1;background:#f0f6fc;margin:14px 0}
+.bas-draft-recovery .button{margin:0 6px 6px 0}
+.bas-login-example-notice{padding:10px;border-left:3px solid #c93535;border-radius:4px;background:#fff;color:#1d2327;font-size:13px;text-align:left}
+.bas-login-align-center .bas-login-example-notice{text-align:center}
+.bas-login-sample-footer{display:grid;gap:9px;margin-top:14px;font-size:12px}
+@media(max-width:600px){.bas-login-preview-tools select{max-width:100%}.bas-value-tools{flex-wrap:wrap}}
+
+.bas-value-tools[hidden]{display:none!important}
+
+.bas-cards>.bas-value-tools{grid-column:1/-1;justify-self:start}

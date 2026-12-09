@@ -9,6 +9,10 @@ defined( 'ABSPATH' ) || exit;
 final class ColorProviders {
 	/** Cached snapshots, isolated by website and active theme. @var array<string,array> */
 	private static array $memo = [];
+	/** Bounded rejection counts keyed by website and provider. @var array<string,array> */
+	private static array $audit = [];
+	/** Adapter currently reading its rows. @var string */
+	private static string $reading = '';
 
 	/** Read the new providers once for the current website; perform no remote requests.
 	 * @return array<string,array> Provider identifiers mapped to named palettes.
@@ -16,7 +20,42 @@ final class ColorProviders {
 	public static function read(): array {
 		$key = get_current_blog_id() . ':' . get_stylesheet() . ':' . determine_locale();
 		if ( isset( self::$memo[$key] ) ) { return self::$memo[$key]; }
-		return self::$memo[$key] = [ 'wordpress' => self::wordpress(), 'elementor' => self::elementor(), 'oxygen-classic' => self::oxygen(), 'breakdance' => self::breakdance( 'breakdance' ), 'oxygen-6' => self::breakdance( 'oxygen' ), 'divi' => self::divi() ];
+
+		$out = [];
+		foreach ( [ 'wordpress', 'elementor', 'oxygen-classic', 'breakdance', 'oxygen-6', 'divi' ] as $provider ) {
+			self::$reading = $provider;
+			try { $out[$provider] = match ( $provider ) { 'wordpress' => self::wordpress(), 'elementor' => self::elementor(), 'oxygen-classic' => self::oxygen(), 'breakdance' => self::breakdance( 'breakdance' ), 'oxygen-6' => self::breakdance( 'oxygen' ), 'divi' => self::divi() }; } finally { self::$reading = ''; }
+		}
+		return self::$memo[$key] = $out;
+	}
+
+	/** Record why a source entry was skipped, without storing its name or value.
+	 * @param string $provider Known provider identifier.
+	 * @param mixed $value Unaccepted source value; never returned to the browser.
+	 * @param string $reason Optional explicit reason for filtering.
+	 * @return void
+	 */
+	public static function note( string $provider, $value, string $reason = '' ): void {
+		if ( '' === $provider ) { return; }
+		if ( '' === $reason ) {
+			$reason = 'unsupported';
+			if ( is_array( $value ) ) { $reason = 'responsive'; }
+			elseif ( is_string( $value ) ) {
+				$value = substr( $value, 0, 200 );
+				if ( preg_match( '/gradient\s*\(/i', $value ) ) { $reason = 'gradient'; }
+				elseif ( preg_match( '/(?:var|calc|color-mix)\s*\(/i', $value ) ) { $reason = 'dynamic'; }
+				elseif ( preg_match( '/^#[a-f0-9]{6}(?!ff$)[a-f0-9]{2}$/iD', $value ) || preg_match( '/^#[a-f0-9]{3}(?!f$)[a-f0-9]$/iD', $value ) || ( preg_match( '/rgba\([^)]*,\s*([0-9.]+)\s*\)/i', $value, $alpha ) && (float) $alpha[1] < 1 ) ) { $reason = 'transparent'; }
+			}
+		}
+		$site = get_current_blog_id() . ':' . get_stylesheet() . ':' . determine_locale();
+		self::$audit[$site][$provider][$reason] = min( 100000, ( self::$audit[$site][$provider][$reason] ?? 0 ) + 1 );
+	}
+
+	/** Return current request's aggregate reasons, never palette contents. @return array Provider reason counters. */
+	public static function diagnostics(): array {
+		self::read();
+		$key = get_current_blog_id() . ':' . get_stylesheet() . ':' . determine_locale();
+		return self::$audit[$key] ?? [];
 	}
 
 	/** Normalize solid source colors; never evaluate CSS variables or expressions.
@@ -50,11 +89,13 @@ final class ColorProviders {
 		if ( ! is_array( $rows ) ) { return []; }
 		$out = []; $seen = [];
 		foreach ( array_slice( $rows, 0, 300 ) as $row ) {
-			if ( ! is_array( $row ) ) { continue; }
+			if ( ! is_array( $row ) ) { self::note( self::$reading, null, 'invalid_entry' ); continue; }
 			$id = $row[$id_field] ?? null; $name = $row[$name_field] ?? null; $hex = self::hex( $row[$color_field] ?? null );
-			if ( ! is_scalar( $id ) || '' === (string) $id || ! $hex || ( $exclude_bas && str_starts_with( (string) $id, 'bas-brand-' ) ) ) { continue; }
+			if ( ! $hex ) { self::note( self::$reading, $row[$color_field] ?? null ); continue; }
+			if ( ! is_scalar( $id ) || '' === (string) $id ) { self::note( self::$reading, null, 'invalid_entry' ); continue; }
+			if ( $exclude_bas && str_starts_with( (string) $id, 'bas-brand-' ) ) { self::note( self::$reading, null, 'generated' ); continue; }
 			$id = $prefix . substr( sanitize_text_field( (string) $id ), 0, 100 );
-			if ( '' === $id || isset( $seen[$id] ) ) { continue; }
+			if ( '' === $id || isset( $seen[$id] ) ) { self::note( self::$reading, null, 'duplicate' ); continue; }
 			$seen[$id] = true;
 			$out[] = [ 'id' => $id, 'name' => is_string( $name ) && '' !== trim( $name ) ? substr( sanitize_text_field( $name ), 0, 160 ) : $hex, 'hex' => $hex ];
 		}
@@ -134,11 +175,12 @@ final class ColorProviders {
 		try {
 			$variables = function_exists( '\\Breakdance\\Variables\\getVariables' ) ? \Breakdance\Variables\getVariables() : [];
 			foreach ( is_array( $variables ) ? array_slice( $variables, 0, 300 ) : [] as $row ) {
-				if ( ! is_array( $row ) || 'color' !== ( $row['type'] ?? '' ) || ! empty( $row['dynamicData'] ) ) { continue; }
+				if ( ! is_array( $row ) || 'color' !== ( $row['type'] ?? '' ) ) { continue; }
+				if ( ! empty( $row['dynamicData'] ) ) { self::note( self::$reading, null, 'dynamic' ); continue; }
 				// Only literal, nonresponsive solid colors are portable to an admin scheme.
 				$value = $row['value'] ?? null;
 				if ( is_array( $value ) && ! isset( $value['type'] ) ) { $value = $value['style'] ?? null; }
-				if ( ! self::hex( $value ) ) { continue; }
+				if ( ! self::hex( $value ) ) { self::note( self::$reading, $value ); continue; }
 				$collection = is_string( $row['collection'] ?? null ) ? substr( sanitize_text_field( $row['collection'] ), 0, 100 ) : '';
 				$row['value'] = $value;
 				$groups[$collection][] = $row;

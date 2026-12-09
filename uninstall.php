@@ -21,6 +21,7 @@ deckerweb_library_uninstall_v4( __DIR__ . '/brand-admin-schemes.php' );
 				if ( ! empty( get_blog_option( (int) $brand_admin_schemes_site_id, 'bas_settings', [] )['delete_workflows'] ) ) {
 					delete_blog_option( (int) $brand_admin_schemes_site_id, 'bas_templates' );
 					delete_blog_option( (int) $brand_admin_schemes_site_id, 'bas_history' );
+					delete_blog_option( (int) $brand_admin_schemes_site_id, 'bas_template_origin' );
 				}
 				delete_blog_option( (int) $brand_admin_schemes_site_id, 'bas_last_undo' );
 				delete_blog_option( (int) $brand_admin_schemes_site_id, 'bas_write_lock' );
@@ -28,7 +29,7 @@ deckerweb_library_uninstall_v4( __DIR__ . '/brand-admin-schemes.php' );
 			$brand_admin_schemes_offset += count( $brand_admin_schemes_sites );
 		} while ( count( $brand_admin_schemes_sites ) === 100 );
 	} else {
-		if ( ! empty( get_option( 'bas_settings', [] )['delete_workflows'] ) ) { delete_option( 'bas_templates' ); delete_option( 'bas_history' ); }
+		if ( ! empty( get_option( 'bas_settings', [] )['delete_workflows'] ) ) { delete_option( 'bas_templates' ); delete_option( 'bas_history' ); delete_option( 'bas_template_origin' ); }
 		delete_option( 'bas_last_undo' );
 		delete_option( 'bas_write_lock' );
 	}

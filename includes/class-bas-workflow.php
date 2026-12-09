@@ -53,10 +53,10 @@ final class Workflow {
 	 */
 	public static function snapshot(): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name IN (%s, %s)", \BAS_Plugin::OPTION, 'bas_templates' ), OBJECT_K );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name IN (%s, %s, %s)", \BAS_Plugin::OPTION, 'bas_templates', EditorTools::ORIGIN ), OBJECT_K );
 		$settings = isset( $rows[\BAS_Plugin::OPTION] ) ? maybe_unserialize( $rows[\BAS_Plugin::OPTION]->option_value ) : null;
 		$templates = isset( $rows['bas_templates'] ) ? maybe_unserialize( $rows['bas_templates']->option_value ) : [];
-		return [ 'settings' => $settings, 'revision' => hash( 'sha256', wp_json_encode( [ get_current_blog_id(), $settings, $templates ] ) ) ];
+		return [ 'settings' => $settings, 'revision' => hash( 'sha256', wp_json_encode( [ get_current_blog_id(), $settings, $templates, isset( $rows[EditorTools::ORIGIN] ) ? maybe_unserialize( $rows[EditorTools::ORIGIN]->option_value ) : null ] ) ) ];
 	}
 
 	/** Read a revision from fresh storage rather than a request-local cache. @return string */
@@ -120,7 +120,7 @@ final class Workflow {
 	public static function remember( $before, string $color ): void {
 		$history = get_option( 'bas_history', [] );
 		$history = is_array( $history ) ? $history : [];
-		array_unshift( $history, [ 'id' => wp_generate_uuid4(), 'date' => time(), 'user' => get_current_user_id(), 'scope' => Multisite::color_key(), 'before' => $before, 'color' => $color ] );
+		array_unshift( $history, [ 'id' => wp_generate_uuid4(), 'date' => time(), 'user' => get_current_user_id(), 'scope' => Multisite::color_key(), 'origin' => get_option( EditorTools::ORIGIN, null ), 'before' => $before, 'color' => $color ] );
 		update_option( 'bas_history', array_slice( $history, 0, 10 ), false );
 	}
 
@@ -185,6 +185,7 @@ final class Workflow {
 			self::remember( $previous, (string) $color );
 			if ( null === $entry['before'] ) { delete_option( \BAS_Plugin::OPTION ); } else { update_option( \BAS_Plugin::OPTION, \BAS_Plugin::bundle_validate( $entry['before'] ), false ); }
 			if ( '' === $entry['color'] ) { delete_user_meta( get_current_user_id(), Multisite::color_key() ); } else { Multisite::set_color( get_current_user_id(), $entry['color'] ); }
+			EditorTools::restore_origin( $entry['origin'] ?? null );
 			delete_option( \BAS_Plugin::UNDO );
 			self::unlock();
 			/**
@@ -201,13 +202,13 @@ final class Workflow {
 			if ( $item['user'] === get_current_user_id() && $item['scope'] === Multisite::color_key() ) { $entries[] = [ 'id' => $item['id'], 'date' => wp_date( 'Y-m-d H:i', $item['date'] ), 'name' => $item['before']['name'] ?? __( 'Initial settings', 'brand-admin-schemes' ) ]; }
 		}
 		if ( is_multisite() ) {
-			$network_template = get_network_option( get_current_network_id(), 'bas_network_template', [] );
+			$network_template = get_network_option( EditorTools::network_id(), 'bas_network_template', [] );
 			$network_settings = \BAS_Plugin::template_settings( $network_template['settings'] ?? null );
 			if ( null !== $network_settings ) {
-				$templates['network-starter'] = [ 'name' => $network_template['name'] ?? $network_settings['name'], 'settings' => self::portable( $network_settings ), 'origin' => 'network', 'readonly' => true ];
+				$templates['network-starter'] = [ 'name' => $network_template['name'] ?? $network_settings['name'], 'settings' => self::portable( $network_settings ), 'origin' => 'network', 'fingerprint' => EditorTools::fingerprint( $network_template ), 'readonly' => true ];
 			}
 		}
-		wp_send_json_success( [ 'revision' => self::revision(), 'history' => $entries, 'templates' => $templates ] );
+		wp_send_json_success( [ 'revision' => self::revision(), 'history' => $entries, 'templates' => $templates, 'template_origin' => get_option( EditorTools::ORIGIN, null ) ] );
 	}
 
 	/**
@@ -229,7 +230,7 @@ final class Workflow {
 	/** Render explicit network controls without enumerating every website. @return void */
 	public static function page(): void {
 		if ( ! current_user_can( 'manage_network_options' ) ) { return; }
-		$value = get_network_option( get_current_network_id(), 'bas_network_template', [] );
+		$value = get_network_option( EditorTools::network_id(), 'bas_network_template', [] );
 		echo '<div class="wrap bas-root">';
 		\BAS_Plugin::editor_header();
 		echo '<h2>' . esc_html__( 'Branding starter template', 'brand-admin-schemes' ) . '</h2><p>' . esc_html__( 'Import a portable branding JSON. Apply it once to new websites or an explicitly selected empty website. Existing branding and personal colors are retained.', 'brand-admin-schemes' ) . '</p>';
@@ -316,7 +317,9 @@ final class Workflow {
 			$o = self::portable( $validated );
 			$id = 'bas-' . substr( md5( wp_generate_uuid4() ), 0, 12 );
 			$o['active'] = $id; $o['schemes'][$id] = [ 'name' => $o['name'] ?: 'CI', 'colors' => $o['scheme'] ];
-			return add_option( \BAS_Plugin::OPTION, $o, '', false );
+			$added = add_option( \BAS_Plugin::OPTION, $o, '', false );
+			if ( $added ) { EditorTools::restore_origin( [ 'network' => $network_id, 'fingerprint' => EditorTools::fingerprint( $template ), 'name' => $template['name'] ?? $o['name'] ] ); }
+			return $added;
 		} finally { restore_current_blog(); }
 	}
 }

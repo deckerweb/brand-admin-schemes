@@ -261,6 +261,7 @@ final class BAS_Plugin {
 							continue;
 						}
 						$hex = self::color( $item['light'] ?? $item['hex'] ?? '' );
+						if ( ! $hex ) { \Deckerweb\BrandAdminSchemes\ColorProviders::note( 'bricks', $item['light'] ?? $item['hex'] ?? null ); }
 						if ( $hex ) {
 							$colors[] = ['id' => sanitize_text_field( (string)( $item['id'] ?? $hex ) ), 'name' => sanitize_text_field( (string)( $item['name'] ?? $item['raw'] ?? $hex ) ), 'hex' => $hex];
 						}
@@ -347,6 +348,7 @@ final class BAS_Plugin {
 					$v = '#' . $v[1] . $v[1] . $v[2] . $v[2] . $v[3] . $v[3];
 				}
 				$hex = self::color( $v );
+				if ( ! $hex ) { \Deckerweb\BrandAdminSchemes\ColorProviders::note( 'acss', $v ); }
 				if ( $hex ) {
 					$out[] = ['id' => $role, 'name' => ucfirst( $role ), 'hex' => $hex];
 				}
@@ -358,16 +360,29 @@ final class BAS_Plugin {
 	}
 
 	/**
-	 * Send currently readable source colors to the editor after nonce/capability checks.
+	 * Send currently readable colors and aggregate exclusion reasons after nonce/capability checks.
+	 * @return void Emits a protected JSON response without changing source palettes.
 	 */
 	public static function sources_ajax(): void {
 		check_ajax_referer( 'bas_nonce' );
 		if ( !current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( __( 'Forbidden', 'brand-admin-schemes' ), 403 );
 		}
-		wp_send_json_success( array_merge( ['bricks' => self::palettes(), 'core' => self::coreframework_colors(), 'acss' => self::acss_colors()], \Deckerweb\BrandAdminSchemes\ColorProviders::read() ) );
+		$data = array_merge( ['bricks' => self::palettes(), 'core' => self::coreframework_colors(), 'acss' => self::acss_colors()], \Deckerweb\BrandAdminSchemes\ColorProviders::read() );
+		$data['_diagnostics'] = \Deckerweb\BrandAdminSchemes\ColorProviders::diagnostics();
+		wp_send_json_success( $data );
 	}
 
+
+	/** Read provider availability for an explicitly requested private diagnostic report.
+	 * @return array<string,bool> Whether each supported owner exposes readable colors.
+	 */
+	public static function source_availability(): array {
+		$data = array_merge( [ 'bricks' => self::palettes(), 'core' => self::coreframework_colors(), 'acss' => self::acss_colors() ], \Deckerweb\BrandAdminSchemes\ColorProviders::read() );
+		$out = [];
+		foreach ( $data as $name => $colors ) { $out[$name] = ! empty( $colors ); }
+		return $out;
+	}
 
 	/** Validate a portable draft without saving it. */
 	public static function bundle_validate( $raw ): array {
@@ -502,6 +517,7 @@ final class BAS_Plugin {
 	/**
 	 * Load the editor assets and bootstrap data only on its settings page.
 	 * @param string $hook Current admin page hook suffix.
+	 * @return void Enqueues editor-only assets and scoped bootstrap data.
 	 */
 	public static function assets( $hook ): void {
 		if ( $hook !== 'settings_page_brand-admin-schemes' ) {
@@ -515,7 +531,7 @@ final class BAS_Plugin {
 		wp_enqueue_script( 'bas-editor', plugins_url( 'assets/editor.js', __FILE__ ), ['bas-environment-colors', 'wp-components', 'wp-element'], self::VERSION, true );
 		$baseline = \Deckerweb\BrandAdminSchemes\Workflow::snapshot();
 		$settings = array_replace_recursive( self::defaults(), is_array( $baseline['settings'] ) ? $baseline['settings'] : [] );
-		wp_add_inline_script( 'bas-editor', 'window.BAS_DATA=' . wp_json_encode( ['ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'bas_nonce' ), 'settings' => $settings, 'revision' => $baseline['revision'], 'defaults' => self::defaults(), 'i18n' => self::translations(), 'canUndo' => self::can_undo(), 'environment' => self::environment_status(), 'environmentIconBase' => plugins_url( 'assets/environment-', __FILE__ ), 'loginUrl' => wp_login_url(), 'siteName' => get_bloginfo( 'name' ), 'iconPalette' => self::icon_palette(), 'detectedBuilder' => self::detected_builder(), 'siteTagline' => get_bloginfo( 'description' ), 'siteIcon' => get_site_icon_url( 192, '' ), 'mediaEditBase' => admin_url( 'post.php?action=edit&post=' ), 'themeLogo' => self::login_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ), 'safeSvg' => class_exists( 'SafeSvg\\safe_svg' ), 'gradientVariant' => hexdec( substr( md5( home_url() ), 0, 2 ) ) % 8, 'loginMedia' => ['logo' => self::login_image_url( $settings['login_logo_id'], 'medium', $settings['login_svg_confirmed'] ), 'banner' => self::login_image_url( $settings['login_banner_id'], 'large', $settings['login_svg_confirmed'] ), 'background' => self::login_image_url( $settings['login_background_id'], 'full' )]] ) . ';', 'before' );
+		wp_add_inline_script( 'bas-editor', 'window.BAS_DATA=' . wp_json_encode( ['ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'bas_nonce' ), 'settings' => $settings, 'revision' => $baseline['revision'], 'editorContext' => \Deckerweb\BrandAdminSchemes\EditorTools::bootstrap(), 'mediaDefaults' => [ 'logo' => (int) ( get_option( 'site_icon' ) ?: get_theme_mod( 'custom_logo' ) ) ], 'defaults' => self::defaults(), 'i18n' => self::translations(), 'canUndo' => self::can_undo(), 'environment' => self::environment_status(), 'environmentIconBase' => plugins_url( 'assets/environment-', __FILE__ ), 'loginUrl' => wp_login_url(), 'hasPrivacyPolicy' => (bool) get_privacy_policy_url(), 'hasLoginLanguages' => ! empty( get_available_languages() ), 'siteName' => get_bloginfo( 'name' ), 'iconPalette' => self::icon_palette(), 'detectedBuilder' => self::detected_builder(), 'siteTagline' => get_bloginfo( 'description' ), 'siteIcon' => get_site_icon_url( 192, '' ), 'mediaEditBase' => admin_url( 'post.php?action=edit&post=' ), 'themeLogo' => self::login_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ), 'safeSvg' => class_exists( 'SafeSvg\\safe_svg' ), 'gradientVariant' => hexdec( substr( md5( home_url() ), 0, 2 ) ) % 8, 'loginMedia' => ['logo' => self::login_image_url( $settings['login_logo_id'], 'medium', $settings['login_svg_confirmed'] ), 'banner' => self::login_image_url( $settings['login_banner_id'], 'large', $settings['login_svg_confirmed'] ), 'background' => self::login_image_url( $settings['login_background_id'], 'full' )]] ) . ';', 'before' );
 	}
 
 	/**
@@ -688,7 +704,8 @@ final class BAS_Plugin {
 
 	/**
 	 * Save a generated scheme and assign it to the current administrator.
-	 * Stores a snapshot for one-step undo; the editor sends the final color values.
+	 * Stores settings and template provenance for one-step undo under the website mutex.
+	 * @return void Rejects stale settings/template versions before writing and returns JSON.
 	 */
 	public static function save(): void {
 		check_ajax_referer( 'bas_nonce' );
@@ -712,12 +729,18 @@ final class BAS_Plugin {
 		$o['active'] = $id;
 		$o['schemes'][$id] = ['name' => $o['name'], 'colors' => $o['scheme'], 'editor' => array_intersect_key( $o, array_flip( ['source', 'palette', 'mapping', 'manual', 'mood', 'strength', 'locked_roles', 'scheme_overrides'] ) )];
 		\Deckerweb\BrandAdminSchemes\Workflow::begin();
+		if ( isset( $_POST['template_origin'] ) && ! is_string( $_POST['template_origin'] ) ) { \Deckerweb\BrandAdminSchemes\Workflow::unlock(); wp_send_json_error( __( 'The network template changed. Review it again before saving.', 'brand-admin-schemes' ), 409 ); }
+		$token = isset( $_POST['template_origin'] ) ? sanitize_text_field( wp_unslash( $_POST['template_origin'] ) ) : '';
+		$origin = \Deckerweb\BrandAdminSchemes\EditorTools::prepare_origin( $token );
+		if ( is_wp_error( $origin ) ) { \Deckerweb\BrandAdminSchemes\Workflow::unlock(); wp_send_json_error( $origin->get_error_message(), 409 ); }
+		$previous_origin = get_option( \Deckerweb\BrandAdminSchemes\EditorTools::ORIGIN, null );
 		$previous = get_option( self::OPTION, null );
 		$previous_color = get_user_meta( get_current_user_id(), \Deckerweb\BrandAdminSchemes\Multisite::color_key(), true );
 		\Deckerweb\BrandAdminSchemes\Workflow::remember( $previous, (string) $previous_color );
 		update_option( self::OPTION, $o, false );
+		if ( null !== $origin ) { \Deckerweb\BrandAdminSchemes\EditorTools::restore_origin( $origin ); }
 		\Deckerweb\BrandAdminSchemes\Multisite::set_color( get_current_user_id(), $id );
-		update_option( self::UNDO, ['color_key' => \Deckerweb\BrandAdminSchemes\Multisite::color_key(), 'user' => get_current_user_id(), 'before' => $previous, 'before_color' => $previous_color, 'after_color' => $id, 'after_hash' => md5( wp_json_encode( $o ) )], false );
+		update_option( self::UNDO, ['color_key' => \Deckerweb\BrandAdminSchemes\Multisite::color_key(), 'user' => get_current_user_id(), 'before' => $previous, 'before_origin' => $previous_origin, 'before_color' => $previous_color, 'after_color' => $id, 'after_hash' => md5( wp_json_encode( $o ) )], false );
 		/**
 		 * Announce a completed website branding change.
 		 * @since 0.18.0
@@ -739,7 +762,8 @@ final class BAS_Plugin {
 	}
 
 	/**
-	 * Restore the settings and user color option from the last valid snapshot.
+	 * Restore settings, matching template provenance and personal color from the last valid snapshot.
+	 * @return void Emits a protected JSON response after the guarded restoration.
 	 */
 	public static function undo(): void {
 		check_ajax_referer( 'bas_nonce' );
@@ -757,6 +781,7 @@ final class BAS_Plugin {
 			delete_option( self::OPTION );
 		}
 		else update_option( self::OPTION, $undo['before'], false );
+		\Deckerweb\BrandAdminSchemes\EditorTools::restore_origin( $undo['before_origin'] ?? null );
 		if ( $undo['before_color'] === '' ) {
 			delete_user_meta( get_current_user_id(), \Deckerweb\BrandAdminSchemes\Multisite::color_key() );
 		}
@@ -1189,6 +1214,8 @@ require_once __DIR__ . '/includes/class-bas-color-providers.php';
 require_once __DIR__ . '/includes/class-bas-changelog.php';
 require_once __DIR__ . '/includes/class-bas-github-updates.php';
 require_once __DIR__ . '/includes/class-bas-site-health.php';
+require_once __DIR__ . '/includes/class-bas-editor-tools.php';
+\Deckerweb\BrandAdminSchemes\EditorTools::register();
 require_once __DIR__ . '/includes/class-bas-workflow.php';
 \Deckerweb\BrandAdminSchemes\Workflow::register();
 require_once __DIR__ . '/includes/class-bas-icon-library.php';

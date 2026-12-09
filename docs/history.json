@@ -19,6 +19,36 @@
           "de_DE_formal": "Gespeicherten WordPress-Login zusätzlich zum neuen Browser-Tab in einem nicht bedienbaren Vorschaudialog ansehen."
         },
         {
+          "category": "New",
+          "en": "Preview sign-in, password recovery and example error states without submitting a login form.",
+          "de_DE": "Anmeldung, Passwortwiederherstellung und Beispielfehler ohne Absenden eines Loginformulars in der Vorschau ansehen.",
+          "de_DE_formal": "Anmeldung, Passwortwiederherstellung und Beispielfehler ohne Absenden eines Loginformulars in der Vorschau ansehen."
+        },
+        {
+          "category": "New",
+          "en": "Recover a valid unsaved draft from the current browser tab after reloading, with explicit review and protection against newer saved settings.",
+          "de_DE": "Gültigen ungespeicherten Entwurf aus dem aktuellen Browser-Tab nach Neuladen ausdrücklich prüfen und wiederherstellen; neuere gespeicherte Einstellungen bleiben geschützt.",
+          "de_DE_formal": "Gültigen ungespeicherten Entwurf aus dem aktuellen Browser-Tab nach Neuladen ausdrücklich prüfen und wiederherstellen; neuere gespeicherte Einstellungen bleiben geschützt."
+        },
+        {
+          "category": "New",
+          "en": "Review a concise change summary before saving and reset individual values in the draft.",
+          "de_DE": "Kompakte Änderungsübersicht vor dem Speichern prüfen und einzelne Werte im Entwurf zurücksetzen.",
+          "de_DE_formal": "Kompakte Änderungsübersicht vor dem Speichern prüfen und einzelne Werte im Entwurf zurücksetzen."
+        },
+        {
+          "category": "New",
+          "en": "Explain unsupported source colors and offer a private version and provider diagnostic report to copy.",
+          "de_DE": "Nicht unterstützte Quellfarben erklären und einen datensparsamen Versions-/Providerbericht zum Kopieren anbieten.",
+          "de_DE_formal": "Nicht unterstützte Quellfarben erklären und einen datensparsamen Versions-/Providerbericht zum Kopieren anbieten."
+        },
+        {
+          "category": "New",
+          "en": "Review updates to a previously adopted network template without automatically changing local branding.",
+          "de_DE": "Änderungen an einer zuvor übernommenen Netzwerkvorlage prüfen, ohne lokales Branding automatisch zu verändern.",
+          "de_DE_formal": "Änderungen an einer zuvor übernommenen Netzwerkvorlage prüfen, ohne lokales Branding automatisch zu verändern."
+        },
+        {
           "category": "Improved",
           "en": "Five themed settings tabs keep login design separate and preserve one shared draft, save and undo workflow.",
           "de_DE": "Fünf thematische Einstellungs-Tabs mit eigenem Login-Bereich und gemeinsamem Entwurf, Speichern und Rückgängig.",
@@ -41,6 +71,24 @@
           "en": "Keep a compact Login editor beside the sticky device preview, with saved-page actions in its toolbar and expandable help.",
           "de_DE": "Kompakter Login-Bearbeitungsbereich neben der haftenden Gerätevorschau, mit Aktionen für den gespeicherten Stand in der Vorschauleiste und aufklappbaren Hilfen.",
           "de_DE_formal": "Kompakter Login-Bearbeitungsbereich neben der haftenden Gerätevorschau, mit Aktionen für den gespeicherten Stand in der Vorschauleiste und aufklappbaren Hilfen."
+        },
+        {
+          "category": "Improved",
+          "en": "Remember personal login groups per website and show attachment filenames, dimensions and Media Library links.",
+          "de_DE": "Persönliche Login-Gruppen je Website merken sowie Dateinamen, Abmessungen und Mediatheklinks anzeigen.",
+          "de_DE_formal": "Persönliche Login-Gruppen je Website merken sowie Dateinamen, Abmessungen und Mediatheklinks anzeigen."
+        },
+        {
+          "category": "Improved",
+          "en": "Center login image positions in one action and identify changed fields with text as well as color.",
+          "de_DE": "Login-Bildposition mit einer Aktion mittig setzen und geänderte Felder mit Text und Farbe kennzeichnen.",
+          "de_DE_formal": "Login-Bildposition mit einer Aktion mittig setzen und geänderte Felder mit Text und Farbe kennzeichnen."
+        },
+        {
+          "category": "Improved",
+          "en": "Summarize template adoption while preserving local images, website text, labels and audience rules.",
+          "de_DE": "Vorlagenübernahme zusammenfassen und dabei lokale Bilder, Website-Texte, Kürzel und Sichtbarkeitseinstellungen erhalten.",
+          "de_DE_formal": "Vorlagenübernahme zusammenfassen und dabei lokale Bilder, Website-Texte, Kürzel und Sichtbarkeitseinstellungen erhalten."
         },
         {
           "category": "Fixed",

@@ -19,6 +19,36 @@
           "de_DE_formal": "Gespeicherten WordPress-Login zusätzlich zum neuen Browser-Tab in einem nicht bedienbaren Vorschaudialog ansehen."
         },
         {
+          "category": "New",
+          "en": "Preview sign-in, password recovery and example error states without submitting a login form.",
+          "de_DE": "Anmeldung, Passwortwiederherstellung und Beispielfehler ohne Absenden eines Loginformulars in der Vorschau ansehen.",
+          "de_DE_formal": "Anmeldung, Passwortwiederherstellung und Beispielfehler ohne Absenden eines Loginformulars in der Vorschau ansehen."
+        },
+        {
+          "category": "New",
+          "en": "Recover a valid unsaved draft from the current browser tab after reloading, with explicit review and protection against newer saved settings.",
+          "de_DE": "Gültigen ungespeicherten Entwurf aus dem aktuellen Browser-Tab nach Neuladen ausdrücklich prüfen und wiederherstellen; neuere gespeicherte Einstellungen bleiben geschützt.",
+          "de_DE_formal": "Gültigen ungespeicherten Entwurf aus dem aktuellen Browser-Tab nach Neuladen ausdrücklich prüfen und wiederherstellen; neuere gespeicherte Einstellungen bleiben geschützt."
+        },
+        {
+          "category": "New",
+          "en": "Review a concise change summary before saving and reset individual values in the draft.",
+          "de_DE": "Kompakte Änderungsübersicht vor dem Speichern prüfen und einzelne Werte im Entwurf zurücksetzen.",
+          "de_DE_formal": "Kompakte Änderungsübersicht vor dem Speichern prüfen und einzelne Werte im Entwurf zurücksetzen."
+        },
+        {
+          "category": "New",
+          "en": "Explain unsupported source colors and offer a private version and provider diagnostic report to copy.",
+          "de_DE": "Nicht unterstützte Quellfarben erklären und einen datensparsamen Versions-/Providerbericht zum Kopieren anbieten.",
+          "de_DE_formal": "Nicht unterstützte Quellfarben erklären und einen datensparsamen Versions-/Providerbericht zum Kopieren anbieten."
+        },
+        {
+          "category": "New",
+          "en": "Review updates to a previously adopted network template without automatically changing local branding.",
+          "de_DE": "Änderungen an einer zuvor übernommenen Netzwerkvorlage prüfen, ohne lokales Branding automatisch zu verändern.",
+          "de_DE_formal": "Änderungen an einer zuvor übernommenen Netzwerkvorlage prüfen, ohne lokales Branding automatisch zu verändern."
+        },
+        {
           "category": "Improved",
           "en": "Five themed settings tabs keep login design separate and preserve one shared draft, save and undo workflow.",
           "de_DE": "Fünf thematische Einstellungs-Tabs mit eigenem Login-Bereich und gemeinsamem Entwurf, Speichern und Rückgängig.",
@@ -41,6 +71,24 @@
           "en": "Keep a compact Login editor beside the sticky device preview, with saved-page actions in its toolbar and expandable help.",
           "de_DE": "Kompakter Login-Bearbeitungsbereich neben der haftenden Gerätevorschau, mit Aktionen für den gespeicherten Stand in der Vorschauleiste und aufklappbaren Hilfen.",
           "de_DE_formal": "Kompakter Login-Bearbeitungsbereich neben der haftenden Gerätevorschau, mit Aktionen für den gespeicherten Stand in der Vorschauleiste und aufklappbaren Hilfen."
+        },
+        {
+          "category": "Improved",
+          "en": "Remember personal login groups per website and show attachment filenames, dimensions and Media Library links.",
+          "de_DE": "Persönliche Login-Gruppen je Website merken sowie Dateinamen, Abmessungen und Mediatheklinks anzeigen.",
+          "de_DE_formal": "Persönliche Login-Gruppen je Website merken sowie Dateinamen, Abmessungen und Mediatheklinks anzeigen."
+        },
+        {
+          "category": "Improved",
+          "en": "Center login image positions in one action and identify changed fields with text as well as color.",
+          "de_DE": "Login-Bildposition mit einer Aktion mittig setzen und geänderte Felder mit Text und Farbe kennzeichnen.",
+          "de_DE_formal": "Login-Bildposition mit einer Aktion mittig setzen und geänderte Felder mit Text und Farbe kennzeichnen."
+        },
+        {
+          "category": "Improved",
+          "en": "Summarize template adoption while preserving local images, website text, labels and audience rules.",
+          "de_DE": "Vorlagenübernahme zusammenfassen und dabei lokale Bilder, Website-Texte, Kürzel und Sichtbarkeitseinstellungen erhalten.",
+          "de_DE_formal": "Vorlagenübernahme zusammenfassen und dabei lokale Bilder, Website-Texte, Kürzel und Sichtbarkeitseinstellungen erhalten."
         },
         {
           "category": "Fixed",
@@ -1008,6 +1056,22 @@
       {
         "question": "How do draft and saved login previews differ?",
         "answer": "The inline device preview shows the current draft. Desktop uses a 1440 px composition, tablet 768 px and mobile 390 px, scaled to fit without changing their proportions. Tablet and mobile stack the image above the form. The Login tab uses the available admin width; other tabs retain their compact layout.\n\nUse **View saved** to inspect the actual saved WordPress page. The embedded page is read-only: scripts, forms and navigation are disabled. It does not save the draft or sign you out. Save explicitly before reviewing changes there. **New tab ↗** remains available if another plugin or server blocks embedding.\n\nOn wide screens, the device preview stays visible below the save bar while you scroll through the settings. Its scale also fits the remaining window height. Narrow screens retain the normal page flow so that the preview does not cover the controls.\n\nDevice selectors, View saved and New tab share the sticky preview toolbar. Icon controls have named tooltips. Short labels, inline slider values and compact image rows keep the editing column concise; information controls expand optional help. SVG requirements remain visible. Reset login stays separate in the editing column and requires confirmation before changing the draft."
+      },
+      {
+        "question": "How does tab draft recovery work?",
+        "answer": "BAS keeps a bounded backup of valid settings in sessionStorage for the current browser tab, website and account. It is not a server autosave. Recovery is offered for up to 24 hours and requires review and confirmation. A changed server revision blocks restoring the old draft; export or discard remains available. The live revision is checked again before recovery, and saving still uses the normal concurrency guard. Invalid color input is not backed up. Browser storage may be disabled or cleared; save or export important work. Successful save, Undo or history restoration removes the tab backup. Browser session restoration can retain tab storage until its age is checked again. Normal browser reloads attempt a final tab backup. Confirming the BAS reload/discard action discards the current draft. A pending network selection can be kept independent explicitly; this changes its reference only after saving."
+      },
+      {
+        "question": "What do the new editor helpers change?",
+        "answer": "The login device preview can show sign-in, password recovery or a clearly marked example error. These are illustrative layouts, not working authentication forms; use View saved for the actual saved WordPress page. Reset-value buttons restore the shipped default in the draft; Center image sets both focal coordinates to 50%. Changed labels identify draft differences without relying on color alone. Review changes lists up to 120 changed values without saving. The three login group states are personal per website, stored as user preferences, and do not change branding. Image details use WordPress attachment permissions and open the local Media Library."
+      },
+      {
+        "question": "How are template updates handled in Multisite?",
+        "answer": "After an explicit network-template adoption is saved, BAS records its content fingerprint for that website. New websites provisioned from a network template are tracked too. Existing installations are not retrospectively guessed. A changed fingerprint adds a quiet review action under Templates & history; nothing is copied automatically. Local images, website text, favicon initials and audience/default rules remain local during portable-template review. The comparison and adoption summary precede draft changes; Save all changes is still required. A network template changed after review must be reviewed again before saving. Undo and history restore the matching provenance. Removing the network template retains website branding. No site enumeration, cron or background synchronization is added."
+      },
+      {
+        "question": "What is included in diagnostics and what is stored?",
+        "answer": "The optional report contains BAS, WordPress, PHP and bundled-component versions plus recognized provider versions/status. It omits site URLs, account names, credentials, palette names, filenames and branding text. Copying is explicit and has a selectable-text fallback. Color-source explanations report aggregate rejection reasons where available; no recorded rejection does not prove that every source value was supported. Core Framework and legacy adapters retain their documented format limits. No telemetry or remote diagnostic upload is added. Personal group preferences and saved template provenance are retained as settings by default. The existing template/history cleanup choice also removes template provenance; it does not delete media or branding."
       }
     ],
     "de": [
@@ -1046,6 +1110,22 @@
       {
         "question": "Wie unterscheiden sich Entwurfs- und gespeicherte Login-Vorschau?",
         "answer": "Die eingebettete Gerätevorschau zeigt den aktuellen Entwurf. Desktop verwendet eine 1440 px breite Darstellung, Tablet 768 px und Mobil 390 px; beim Einpassen bleiben die Proportionen erhalten. Tablet und Mobil zeigen das Bild über dem Formular. Der Login-Tab nutzt die verfügbare Admin-Breite; andere Tabs bleiben kompakt.\n\n**Gespeichert ansehen** zeigt die tatsächliche gespeicherte WordPress-Seite. Diese Vorschau ist nicht bedienbar: Skripte, Formulare und Navigation sind gesperrt. Sie speichert den Entwurf nicht und meldet niemanden ab. Änderungen werden dort erst nach ausdrücklichem Speichern sichtbar. **Neuer Tab ↗** bleibt verfügbar, falls ein anderes Plugin oder der Server die Einbettung blockiert.\n\nAuf breiten Bildschirmen bleibt die Gerätevorschau beim Scrollen unter der Speicherleiste sichtbar. Ihre Größe passt sich auch an die verbleibende Fensterhöhe an. Schmale Bildschirme behalten den normalen Seitenfluss, damit die Vorschau keine Bedienelemente verdeckt.\n\nGerätewahl, „Gespeichert ansehen“ und „Neuer Tab“ stehen gemeinsam in der haftenden Vorschauleiste. Symbolschalter haben beschriftete Tooltips. Kurze Feldnamen, Reglerwerte in derselben Zeile und kompakte Bildzeilen verkürzen den Bearbeitungsbereich; Info-Schalter öffnen zusätzliche Hilfen. SVG-Voraussetzungen bleiben sichtbar. „Login zurücksetzen“ steht getrennt links und verlangt eine Bestätigung, bevor der Entwurf verändert wird."
+      },
+      {
+        "question": "Wie funktioniert die Entwurfswiederherstellung im Tab?",
+        "answer": "BAS sichert gültige Einstellungen begrenzt im sessionStorage des aktuellen Browser-Tabs, getrennt nach Website und Konto. Dies ist keine automatische Serverspeicherung. Bis zu 24 Stunden alte Sicherungen lassen sich ausdrücklich prüfen und bestätigen. Hat sich die Serverrevision geändert, bleibt nur Exportieren oder Verwerfen. Vor Wiederherstellung wird der Serverstand erneut geprüft; beim Speichern gilt weiterhin der normale Parallelzugriffsschutz. Ungültige Farbeingaben werden nicht gesichert. Browser-Speicher kann gesperrt oder gelöscht sein; wichtige Arbeit ausdrücklich speichern oder exportieren. Erfolgreiches Speichern, Undo oder eine Verlaufswiederherstellung entfernt die Tab-Sicherung. Eine Browser-Sitzungswiederherstellung kann Tab-Daten bis zur nächsten Altersprüfung erhalten. Ein normales Browser-Neuladen versucht eine abschließende Tab-Sicherung. Die bestätigte BAS-Aktion zum Neuladen und Verwerfen verwirft den aktuellen Entwurf. Eine vorgemerkte Netzwerkauswahl lässt sich ausdrücklich unabhängig halten; ihre Referenz ändert sich erst beim Speichern."
+      },
+      {
+        "question": "Was verändern die neuen Bearbeitungshilfen?",
+        "answer": "Die Gerätevorschau zeigt wahlweise Anmeldung, Passwortwiederherstellung oder einen ausdrücklich gekennzeichneten Beispielfehler. Dies sind Layoutbeispiele ohne funktionierende Anmeldeformulare; „Gespeichert ansehen“ zeigt die tatsächliche gespeicherte WordPress-Seite. Einzelne Rücksetzknöpfe stellen im Entwurf den Plugin-Standard wieder her; „Bild mittig ausrichten“ setzt beide Bildkoordinaten auf 50%. „Geändert“-Kennzeichnungen zeigen Abweichungen auch ohne Farberkennung. „Änderungen prüfen“ listet bis zu 120 geänderte Werte ohne Speicherung. Die drei Login-Gruppen werden als persönliche Ansichtsoption je Website gespeichert und verändern kein Branding. Bildinformationen beachten die WordPress-Mediathekberechtigungen."
+      },
+      {
+        "question": "Wie werden Vorlagenänderungen in Multisite behandelt?",
+        "answer": "Nach einer ausdrücklich gespeicherten Netzwerkvorlagenübernahme merkt BAS deren Inhaltsfingerabdruck für diese Website. Neue Websites mit automatisch angewandter Startvorlage werden ebenfalls erfasst. Bei Altinstallationen wird keine Herkunft nachträglich erraten. Ein geänderter Fingerabdruck bietet unter „Vorlagen & Verlauf“ eine zurückhaltende Prüfaktion; es wird nichts automatisch kopiert. Lokale Bilder, Website-Texte, Favicon-Kürzel und Sichtbarkeits-/Standardvorgaben bleiben bei portablen Vorlagen lokal. Vergleich und Übernahmezusammenfassung stehen vor der Entwurfsänderung; „Alle Änderungen speichern“ bleibt erforderlich. Ändert sich die Netzwerkvorlage nach der Prüfung, muss sie vor dem Speichern erneut geprüft werden. Undo und Verlauf stellen die passende Herkunft wieder her. Löschen der Netzwerkvorlage erhält das Website-Branding. Keine Website-Aufzählung, Cron-Aufgabe oder Hintergrundsynchronisierung."
+      },
+      {
+        "question": "Was enthalten Diagnose und gespeicherte Zusatzdaten?",
+        "answer": "Der optionale Bericht enthält Versionen von BAS, WordPress, PHP und eingebetteten Komponenten sowie erkannte Provider-Versionen und Status. Website-URLs, Kontonamen, Zugangsdaten, Palettennamen, Dateinamen und Branding-Texte fehlen. Kopieren erfolgt ausdrücklich, ersatzweise lässt sich der Text markieren. Quellfarben-Erklärungen nennen zusammengefasste Ausschlussgründe, soweit erfasst; keine erfasste Ablehnung beweist nicht, dass jeder Quellwert unterstützt wurde. Core Framework und ältere Adapter behalten ihre dokumentierten Formatgrenzen. Keine Telemetrie oder externe Diagnoseübertragung. Persönliche Gruppen und gespeicherte Vorlagenherkunft bleiben standardmäßig als Einstellungen erhalten. Die vorhandene Löschwahl für Vorlagen/Verlauf entfernt auch die Vorlagenherkunft, aber keine Bilder oder Branding-Einstellungen."
       }
     ]
   },
