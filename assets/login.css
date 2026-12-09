@@ -54,7 +54,20 @@ body.login.bas-login.bas-login-align-center #login{text-align:center}
 body.login.bas-login.bas-login-align-center #login h1{text-align:center}
 body.login.bas-login.bas-login-align-center #login h1 a{margin-inline:auto;background-position:center center!important}
 body.login.bas-login.bas-login-align-center #login form{text-align:left}
-body.login.bas-login.bas-login-align-center #login .message,body.login.bas-login.bas-login-align-center #login #login_error{text-align:left}
+body.login.bas-login.bas-login-align-center #login .message,
+body.login.bas-login.bas-login-align-center #login .notice,
+body.login.bas-login.bas-login-align-center #login #login_error,
+body.login.bas-login.bas-login-align-center #login .privacy-policy-page-link,
+body.login.bas-login.bas-login-align-center #login #nav,
+body.login.bas-login.bas-login-align-center #login #backtoblog{text-align:center}
+/* Keep language selection in the form column, including split layouts. */
+body.login.bas-login.bas-login-align-center .language-switcher{position:static;grid-column:2;grid-row:2;justify-self:center;max-width:100%;padding:0 16px 18px;box-sizing:border-box;text-align:center}
+body.login.bas-login.bas-login-align-center #language-switcher{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:100%}
+body.login.bas-login.bas-login-align-center #language-switcher select{max-width:100%;margin:0}
+body.login.bas-login.bas-login-align-center.bas-login-right .language-switcher{grid-column:1}
+body.login.bas-login.bas-login-align-center.bas-login-center .language-switcher{grid-column:1/-1}
+body.login.bas-login.bas-login-align-center:has(.language-switcher){grid-template-rows:1fr auto}
+@media(max-width:900px){body.login.bas-login.bas-login-align-center .language-switcher{grid-column:1;grid-row:3}body.login.bas-login.bas-login-align-center.bas-login-center .language-switcher{grid-row:2}}
 /* A wide customer banner fits the same content width as the form below it. */
 body.login.bas-login.bas-login-banner #login h1 a{box-sizing:border-box;width:100%;max-width:100%;height:auto;min-height:0;max-height:130px;aspect-ratio:var(--bas-banner-ratio,4);background-size:contain!important}
 /* Optional copy remains readable over photos and light gradients. */
@@ -63,3 +76,5 @@ body.login.bas-login .bas-login-quote blockquote{margin:0;font-size:clamp(17px,1
 body.login.bas-login .bas-login-quote figcaption{margin-top:12px;font-size:13px;opacity:.84;overflow-wrap:anywhere}
 @media(max-width:900px){body.login.bas-login .bas-login-quote{right:22px;bottom:18px;left:22px;max-width:400px;padding:12px 16px}body.login.bas-login .bas-login-quote blockquote{font-size:15px}body.login.bas-login .bas-login-visual:has(.bas-login-quote){max-height:none;min-height:220px}}
 @media(max-width:480px){body.login.bas-login .bas-login-visual:has(.bas-login-quote){min-height:190px}body.login.bas-login .bas-login-quote{right:16px;bottom:12px;left:16px;padding:10px 13px}body.login.bas-login .bas-login-quote blockquote{font-size:13px;line-height:1.35}body.login.bas-login .bas-login-quote figcaption{margin-top:5px;font-size:11px}}
+
+@media(min-width:901px){body.login.bas-login.bas-login-right{grid-template-columns:minmax(390px,45fr) minmax(0,55fr)}}

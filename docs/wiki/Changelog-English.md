@@ -7,9 +7,13 @@
 Release date not recorded
 
 - **New:** Read color variables and palettes from Breakdance, Oxygen 6+ and Divi 5.
+- **New:** View the saved WordPress login in a read-only dialog, alongside the link to open it in a new tab.
 - **Improved:** Five themed settings tabs keep login design separate and preserve one shared draft, save and undo workflow.
 - **Improved:** German translations also ship as PHP translation catalogs.
 - **Improved:** Plugin details, newsletter and footer links follow the current administration language.
+- **Improved:** Use the available width in the Login tab and scale desktop, tablet and mobile previews with consistent layout proportions.
+- **Fixed:** Center login notices, privacy links and language selection when centered content is selected. Form controls retain left alignment.
+- **Fixed:** Keep contrast adjustment buttons readable, including on narrow screens.
 
 ### 1.2.0
 

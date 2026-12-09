@@ -39,3 +39,9 @@ Branding, Bilder und persönliche Farben bleiben erhalten. Temporäres Undo und 
 ## Kann ich die Netzwerk-Startvorlage auf einer bestehenden Website verwenden?
 
 Ja. Unter Branding-Vorlagen den Eintrag mit Netzwerk-Kennzeichnung auswählen, Änderungen prüfen, in den Entwurf übernehmen und ausdrücklich speichern. Die automatische Anwendung für neue Websites kann deaktiviert bleiben. Der separat benannte portable Export behält seinen Vorlagennamen. Netzwerkvorlagen nur in den Netzwerkeinstellungen löschen.
+
+## Wie unterscheiden sich Entwurfs- und gespeicherte Login-Vorschau?
+
+Die eingebettete Gerätevorschau zeigt den aktuellen Entwurf. Desktop verwendet eine 1440 px breite Darstellung, Tablet 768 px und Mobil 390 px; beim Einpassen bleiben die Proportionen erhalten. Tablet und Mobil zeigen das Bild über dem Formular. Der Login-Tab nutzt die verfügbare Admin-Breite; andere Tabs bleiben kompakt.
+
+**Gespeicherten Login im Dialog ansehen** zeigt die tatsächliche gespeicherte WordPress-Seite. Diese Vorschau ist nicht bedienbar: Skripte, Formulare und Navigation sind gesperrt. Sie speichert den Entwurf nicht und meldet niemanden ab. Änderungen werden dort erst nach ausdrücklichem Speichern sichtbar. **Gespeicherte Login-Seite in neuem Tab öffnen** bleibt verfügbar, falls ein anderes Plugin oder der Server die Einbettung blockiert.

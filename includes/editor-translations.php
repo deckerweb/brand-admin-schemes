@@ -387,4 +387,9 @@ return [
     'Colors & background' => __( 'Colors & background', 'brand-admin-schemes' ),
     'Color variables' => __( 'Color variables', 'brand-admin-schemes' ),
     'Estimated text contrast. Other plugins can change the final appearance.' => __( 'Estimated text contrast. Other plugins can change the final appearance.', 'brand-admin-schemes' ),
+    'Draft preview. Changes are not saved automatically.' => __( 'Draft preview. Changes are not saved automatically.', 'brand-admin-schemes' ),
+    'Preview saved login in a dialog' => __( 'Preview saved login in a dialog', 'brand-admin-schemes' ),
+    'Saved login preview' => __( 'Saved login preview', 'brand-admin-schemes' ),
+    'This is the saved WordPress login page. Save your changes first to include them. This preview is read-only.' => __( 'This is the saved WordPress login page. Save your changes first to include them. This preview is read-only.', 'brand-admin-schemes' ),
+    'If the page cannot be embedded, open it in a new tab.' => __( 'If the page cannot be embedded, open it in a new tab.', 'brand-admin-schemes' ),
 ];

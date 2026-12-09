@@ -649,6 +649,9 @@ msgstr "SVG herunterladen"
 msgid "Draft"
 msgstr "Entwurf"
 
+msgid "Draft preview. Changes are not saved automatically."
+msgstr "Entwurfs-Vorschau. Änderungen werden nicht automatisch gespeichert."
+
 msgid "Duplicate scheme"
 msgstr "Schema duplizieren"
 
@@ -858,6 +861,9 @@ msgstr "Icon heruntergeladen."
 
 msgid "Icon saved to the Media Library."
 msgstr "Icon in der Mediathek gespeichert."
+
+msgid "If the page cannot be embedded, open it in a new tab."
+msgstr "Falls die Seite nicht eingebettet werden kann, lässt sie sich in einem neuen Tab öffnen."
 
 msgid "Image focal point X"
 msgstr "Bildausschnitt X"
@@ -1444,6 +1450,9 @@ msgstr "Vorschau und Übernahme"
 msgid "Preview login in a new tab"
 msgstr "Gespeicherte Login-Seite in neuem Tab öffnen"
 
+msgid "Preview saved login in a dialog"
+msgstr "Gespeicherten Login im Dialog ansehen"
+
 msgid "Preview template"
 msgstr "Vorlage prüfen"
 
@@ -1629,6 +1638,9 @@ msgstr "Die gespeicherten Markenfarben sind gültig"
 
 msgid "Saved brand colors need review"
 msgstr "Die gespeicherten Markenfarben müssen geprüft werden"
+
+msgid "Saved login preview"
+msgstr "Vorschau des gespeicherten Logins"
 
 msgid "Saved schemes"
 msgstr "Gespeicherte Schemata"
@@ -1986,6 +1998,9 @@ msgstr "Dieser Katalog benötigt eine neuere Library."
 
 msgid "This history entry cannot be restored in your current context."
 msgstr "Dieser Verlaufseintrag kann im aktuellen Kontext nicht wiederhergestellt werden."
+
+msgid "This is the saved WordPress login page. Save your changes first to include them. This preview is read-only."
+msgstr "Dies ist die gespeicherte WordPress-Login-Seite. Änderungen werden erst nach dem Speichern sichtbar. Diese Vorschau ist nicht bedienbar."
 
 msgid "This plugin directory already exists. Use the installed plugin; it will not be overwritten."
 msgstr "Dieses Plugin-Verzeichnis existiert bereits. Bitte das installierte Plugin verwenden; es wird nicht überschrieben."

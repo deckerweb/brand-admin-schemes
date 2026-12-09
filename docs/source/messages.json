@@ -2954,5 +2954,25 @@
   "Estimated text contrast. Other plugins can change the final appearance.": {
     "de_DE": "Geschätzter Textkontrast. Andere Plugins können die endgültige Darstellung verändern.",
     "de_DE_formal": "Geschätzter Textkontrast. Andere Plugins können die endgültige Darstellung verändern."
+  },
+  "Draft preview. Changes are not saved automatically.": {
+    "de_DE": "Entwurfs-Vorschau. Änderungen werden nicht automatisch gespeichert.",
+    "de_DE_formal": "Entwurfs-Vorschau. Änderungen werden nicht automatisch gespeichert."
+  },
+  "Preview saved login in a dialog": {
+    "de_DE": "Gespeicherten Login im Dialog ansehen",
+    "de_DE_formal": "Gespeicherten Login im Dialog ansehen"
+  },
+  "Saved login preview": {
+    "de_DE": "Vorschau des gespeicherten Logins",
+    "de_DE_formal": "Vorschau des gespeicherten Logins"
+  },
+  "This is the saved WordPress login page. Save your changes first to include them. This preview is read-only.": {
+    "de_DE": "Dies ist die gespeicherte WordPress-Login-Seite. Änderungen werden erst nach dem Speichern sichtbar. Diese Vorschau ist nicht bedienbar.",
+    "de_DE_formal": "Dies ist die gespeicherte WordPress-Login-Seite. Änderungen werden erst nach dem Speichern sichtbar. Diese Vorschau ist nicht bedienbar."
+  },
+  "If the page cannot be embedded, open it in a new tab.": {
+    "de_DE": "Falls die Seite nicht eingebettet werden kann, lässt sie sich in einem neuen Tab öffnen.",
+    "de_DE_formal": "Falls die Seite nicht eingebettet werden kann, lässt sie sich in einem neuen Tab öffnen."
   }
 }

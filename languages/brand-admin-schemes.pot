@@ -646,6 +646,9 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
+msgid "Draft preview. Changes are not saved automatically."
+msgstr ""
+
 msgid "Duplicate scheme"
 msgstr ""
 
@@ -854,6 +857,9 @@ msgid "Icon downloaded."
 msgstr ""
 
 msgid "Icon saved to the Media Library."
+msgstr ""
+
+msgid "If the page cannot be embedded, open it in a new tab."
 msgstr ""
 
 msgid "Image focal point X"
@@ -1441,6 +1447,9 @@ msgstr ""
 msgid "Preview login in a new tab"
 msgstr ""
 
+msgid "Preview saved login in a dialog"
+msgstr ""
+
 msgid "Preview template"
 msgstr ""
 
@@ -1625,6 +1634,9 @@ msgid "Saved brand colors are valid"
 msgstr ""
 
 msgid "Saved brand colors need review"
+msgstr ""
+
+msgid "Saved login preview"
 msgstr ""
 
 msgid "Saved schemes"
@@ -1982,6 +1994,9 @@ msgid "This catalog requires a newer Library."
 msgstr ""
 
 msgid "This history entry cannot be restored in your current context."
+msgstr ""
+
+msgid "This is the saved WordPress login page. Save your changes first to include them. This preview is read-only."
 msgstr ""
 
 msgid "This plugin directory already exists. Use the installed plugin; it will not be overwritten."

@@ -383,5 +383,10 @@
   "Text & quote",
   "Colors & background",
   "Color variables",
-  "Estimated text contrast. Other plugins can change the final appearance."
+  "Estimated text contrast. Other plugins can change the final appearance.",
+  "Draft preview. Changes are not saved automatically.",
+  "Preview saved login in a dialog",
+  "Saved login preview",
+  "This is the saved WordPress login page. Save your changes first to include them. This preview is read-only.",
+  "If the page cannot be embedded, open it in a new tab."
 ]
