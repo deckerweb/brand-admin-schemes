@@ -388,5 +388,21 @@
   "Preview saved login in a dialog",
   "Saved login preview",
   "This is the saved WordPress login page. Save your changes first to include them. This preview is read-only.",
-  "If the page cannot be embedded, open it in a new tab."
+  "If the page cannot be embedded, open it in a new tab.",
+  "Logo",
+  "Banner",
+  "Colors",
+  "Gradient",
+  "Alignment",
+  "Quote",
+  "Change",
+  "Choose",
+  "Remove",
+  "View saved",
+  "New tab",
+  "Reset login",
+  "More information",
+  "Surprise",
+  "Draft · unsaved changes",
+  "Draft matches saved settings"
 ]

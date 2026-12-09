@@ -112,6 +112,9 @@ msgstr "Zentriert"
 msgid "Align left"
 msgstr "Linksbündig"
 
+msgid "Alignment"
+msgstr "Ausrichtung"
+
 msgid "All"
 msgstr "Alle"
 
@@ -222,6 +225,9 @@ msgstr "Hintergrundbild"
 
 msgid "Balanced"
 msgstr "Ausgewogen"
+
+msgid "Banner"
+msgstr "Banner"
 
 msgid "Bloom"
 msgstr "Blüte"
@@ -376,6 +382,9 @@ msgstr "Katalogprüfung"
 msgid "Centered"
 msgstr "Zentriert"
 
+msgid "Change"
+msgstr "Ändern"
+
 msgid "Changelog"
 msgstr "Änderungsverlauf"
 
@@ -393,6 +402,9 @@ msgstr "Status wird geprüft…"
 
 msgid "Checksum verification"
 msgstr "Prüfsummenprüfung"
+
+msgid "Choose"
+msgstr "Auswählen"
 
 msgid "Choose a branding JSON before enabling the starter template."
 msgstr "Vor dem Aktivieren der Startvorlage eine Branding-JSON auswählen."
@@ -444,6 +456,9 @@ msgstr "Farbquellen konnten nicht geladen werden. Eigene Farben bleiben verfügb
 
 msgid "Color variables"
 msgstr "Farbvariablen"
+
+msgid "Colors"
+msgstr "Farben"
 
 msgid "Colors & background"
 msgstr "Farben & Hintergrund"
@@ -649,8 +664,14 @@ msgstr "SVG herunterladen"
 msgid "Draft"
 msgstr "Entwurf"
 
+msgid "Draft matches saved settings"
+msgstr "Entwurf entspricht gespeichertem Stand"
+
 msgid "Draft preview. Changes are not saved automatically."
 msgstr "Entwurfs-Vorschau. Änderungen werden nicht automatisch gespeichert."
+
+msgid "Draft · unsaved changes"
+msgstr "Entwurf · ungespeicherte Änderungen"
 
 msgid "Duplicate scheme"
 msgstr "Schema duplizieren"
@@ -810,6 +831,9 @@ msgstr "GitHub-Repository"
 
 msgid "Global colors"
 msgstr "Globale Farben"
+
+msgid "Gradient"
+msgstr "Farbverlauf"
 
 msgid "Gradient overlay strength"
 msgstr "Stärke des Farbverlaufs"
@@ -1162,6 +1186,9 @@ msgstr "Login gestalten"
 msgid "Login preview"
 msgstr "Login-Vorschau"
 
+msgid "Logo"
+msgstr "Logo"
+
 msgid "Logo & images"
 msgstr "Logo & Bilder"
 
@@ -1237,6 +1264,9 @@ msgstr "Montag"
 msgid "More by deckerweb"
 msgstr "Mehr von deckerweb"
 
+msgid "More information"
+msgstr "Weitere Informationen"
+
 msgid "More websites"
 msgstr "Weitere Websites"
 
@@ -1272,6 +1302,9 @@ msgstr "Neu"
 
 msgid "New scheme"
 msgstr "Neues Schema"
+
+msgid "New tab"
+msgstr "Neuer Tab"
 
 msgid "Newsletter"
 msgstr "Newsletter"
@@ -1474,6 +1507,9 @@ msgstr "Produktwebsite"
 msgid "Public catalog callbacks require both providers and cannot be used in private mode."
 msgstr "Öffentliche Katalog-Callbacks benötigen beide Anbieter und können nicht im Private-Modus verwendet werden."
 
+msgid "Quote"
+msgstr "Zitat"
+
 msgid "Quote on image panel"
 msgstr "Zitat auf der Bildfläche"
 
@@ -1516,6 +1552,9 @@ msgstr "Seite neu laden"
 msgid "Remember Me"
 msgstr "Angemeldet bleiben"
 
+msgid "Remove"
+msgstr "Entfernen"
+
 msgid "Remove filter: "
 msgstr "Filter entfernen: "
 
@@ -1548,6 +1587,9 @@ msgstr "Benötigt ein WordPress-Multisite-Netzwerk."
 
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
+
+msgid "Reset login"
+msgstr "Login zurücksetzen"
 
 msgid "Reset this section"
 msgstr "Diesen Abschnitt zurücksetzen"
@@ -1788,6 +1830,9 @@ msgstr "Sonntag"
 
 msgid "Surface"
 msgstr "Formularfläche"
+
+msgid "Surprise"
+msgstr "Überraschung"
 
 msgid "Surprise me (stable per site)"
 msgstr "Überraschung (dauerhaft pro Website)"
@@ -2151,6 +2196,9 @@ msgstr "Details anzeigen"
 
 msgid "View plugins"
 msgstr "Plugins ansehen"
+
+msgid "View saved"
+msgstr "Gespeichert ansehen"
 
 msgid "Visibility"
 msgstr "Sichtbarkeit"

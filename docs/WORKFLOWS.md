@@ -44,6 +44,8 @@ Yes. Under Branding templates, select the entry marked Network, preview the chan
 
 The inline device preview shows the current draft. Desktop uses a 1440 px composition, tablet 768 px and mobile 390 px, scaled to fit without changing their proportions. Tablet and mobile stack the image above the form. The Login tab uses the available admin width; other tabs retain their compact layout.
 
-Use **Preview saved login in a dialog** to inspect the actual saved WordPress page. The embedded page is read-only: scripts, forms and navigation are disabled. It does not save the draft or sign you out. Save explicitly before reviewing changes there. **Preview login in a new tab** remains available if another plugin or server blocks embedding.
+Use **View saved** to inspect the actual saved WordPress page. The embedded page is read-only: scripts, forms and navigation are disabled. It does not save the draft or sign you out. Save explicitly before reviewing changes there. **New tab ↗** remains available if another plugin or server blocks embedding.
 
 On wide screens, the device preview stays visible below the save bar while you scroll through the settings. Its scale also fits the remaining window height. Narrow screens retain the normal page flow so that the preview does not cover the controls.
+
+Device selectors, View saved and New tab share the sticky preview toolbar. Icon controls have named tooltips. Short labels, inline slider values and compact image rows keep the editing column concise; information controls expand optional help. SVG requirements remain visible. Reset login stays separate in the editing column and requires confirmation before changing the draft.

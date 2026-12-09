@@ -2974,5 +2974,69 @@
   "If the page cannot be embedded, open it in a new tab.": {
     "de_DE": "Falls die Seite nicht eingebettet werden kann, lässt sie sich in einem neuen Tab öffnen.",
     "de_DE_formal": "Falls die Seite nicht eingebettet werden kann, lässt sie sich in einem neuen Tab öffnen."
+  },
+  "Logo": {
+    "de_DE": "Logo",
+    "de_DE_formal": "Logo"
+  },
+  "Banner": {
+    "de_DE": "Banner",
+    "de_DE_formal": "Banner"
+  },
+  "Colors": {
+    "de_DE": "Farben",
+    "de_DE_formal": "Farben"
+  },
+  "Gradient": {
+    "de_DE": "Farbverlauf",
+    "de_DE_formal": "Farbverlauf"
+  },
+  "Alignment": {
+    "de_DE": "Ausrichtung",
+    "de_DE_formal": "Ausrichtung"
+  },
+  "Quote": {
+    "de_DE": "Zitat",
+    "de_DE_formal": "Zitat"
+  },
+  "Change": {
+    "de_DE": "Ändern",
+    "de_DE_formal": "Ändern"
+  },
+  "Choose": {
+    "de_DE": "Auswählen",
+    "de_DE_formal": "Auswählen"
+  },
+  "Remove": {
+    "de_DE": "Entfernen",
+    "de_DE_formal": "Entfernen"
+  },
+  "View saved": {
+    "de_DE": "Gespeichert ansehen",
+    "de_DE_formal": "Gespeichert ansehen"
+  },
+  "New tab": {
+    "de_DE": "Neuer Tab",
+    "de_DE_formal": "Neuer Tab"
+  },
+  "Reset login": {
+    "de_DE": "Login zurücksetzen",
+    "de_DE_formal": "Login zurücksetzen"
+  },
+  "More information": {
+    "de_DE": "Weitere Informationen",
+    "de_DE_formal": "Weitere Informationen"
+  },
+  "Surprise": {
+    "de_DE": "Überraschung",
+    "de_DE_formal": "Überraschung"
+  },
+  "Draft · unsaved changes": {
+    "de_DE": "Entwurf · ungespeicherte Änderungen",
+    "de_DE_formal": "Entwurf · ungespeicherte Änderungen"
+  },
+  "Draft matches saved settings": {
+    "de_DE": "Entwurf entspricht gespeichertem Stand",
+    "de_DE_formal": "Entwurf entspricht gespeichertem Stand"
   }
 }

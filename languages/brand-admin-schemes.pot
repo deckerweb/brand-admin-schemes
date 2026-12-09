@@ -109,6 +109,9 @@ msgstr ""
 msgid "Align left"
 msgstr ""
 
+msgid "Alignment"
+msgstr ""
+
 msgid "All"
 msgstr ""
 
@@ -218,6 +221,9 @@ msgid "Background image"
 msgstr ""
 
 msgid "Balanced"
+msgstr ""
+
+msgid "Banner"
 msgstr ""
 
 msgid "Bloom"
@@ -373,6 +379,9 @@ msgstr ""
 msgid "Centered"
 msgstr ""
 
+msgid "Change"
+msgstr ""
+
 msgid "Changelog"
 msgstr ""
 
@@ -389,6 +398,9 @@ msgid "Checking status…"
 msgstr ""
 
 msgid "Checksum verification"
+msgstr ""
+
+msgid "Choose"
 msgstr ""
 
 msgid "Choose a branding JSON before enabling the starter template."
@@ -440,6 +452,9 @@ msgid "Color sources could not be loaded. Manual colors remain available."
 msgstr ""
 
 msgid "Color variables"
+msgstr ""
+
+msgid "Colors"
 msgstr ""
 
 msgid "Colors & background"
@@ -646,7 +661,13 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
+msgid "Draft matches saved settings"
+msgstr ""
+
 msgid "Draft preview. Changes are not saved automatically."
+msgstr ""
+
+msgid "Draft · unsaved changes"
 msgstr ""
 
 msgid "Duplicate scheme"
@@ -806,6 +827,9 @@ msgid "GitHub repository"
 msgstr ""
 
 msgid "Global colors"
+msgstr ""
+
+msgid "Gradient"
 msgstr ""
 
 msgid "Gradient overlay strength"
@@ -1159,6 +1183,9 @@ msgstr ""
 msgid "Login preview"
 msgstr ""
 
+msgid "Logo"
+msgstr ""
+
 msgid "Logo & images"
 msgstr ""
 
@@ -1234,6 +1261,9 @@ msgstr ""
 msgid "More by deckerweb"
 msgstr ""
 
+msgid "More information"
+msgstr ""
+
 msgid "More websites"
 msgstr ""
 
@@ -1268,6 +1298,9 @@ msgid "New"
 msgstr ""
 
 msgid "New scheme"
+msgstr ""
+
+msgid "New tab"
 msgstr ""
 
 msgid "Newsletter"
@@ -1471,6 +1504,9 @@ msgstr ""
 msgid "Public catalog callbacks require both providers and cannot be used in private mode."
 msgstr ""
 
+msgid "Quote"
+msgstr ""
+
 msgid "Quote on image panel"
 msgstr ""
 
@@ -1513,6 +1549,9 @@ msgstr ""
 msgid "Remember Me"
 msgstr ""
 
+msgid "Remove"
+msgstr ""
+
 msgid "Remove filter: "
 msgstr ""
 
@@ -1544,6 +1583,9 @@ msgid "Requires a WordPress Multisite network."
 msgstr ""
 
 msgid "Reset filters"
+msgstr ""
+
+msgid "Reset login"
 msgstr ""
 
 msgid "Reset this section"
@@ -1784,6 +1826,9 @@ msgid "Sunday"
 msgstr ""
 
 msgid "Surface"
+msgstr ""
+
+msgid "Surprise"
 msgstr ""
 
 msgid "Surprise me (stable per site)"
@@ -2147,6 +2192,9 @@ msgid "View details"
 msgstr ""
 
 msgid "View plugins"
+msgstr ""
+
+msgid "View saved"
 msgstr ""
 
 msgid "Visibility"

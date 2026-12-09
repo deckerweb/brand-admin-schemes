@@ -38,9 +38,9 @@
         },
         {
           "category": "Improved",
-          "en": "Use the available width in the Login tab, keep its preview visible beside the settings on wide screens, and scale device previews with consistent layout proportions.",
-          "de_DE": "Verfügbare Breite im Login-Tab nutzen, die Vorschau auf breiten Bildschirmen neben den Einstellungen sichtbar halten und Geräteansichten mit konsistenten Proportionen skalieren.",
-          "de_DE_formal": "Verfügbare Breite im Login-Tab nutzen, die Vorschau auf breiten Bildschirmen neben den Einstellungen sichtbar halten und Geräteansichten mit konsistenten Proportionen skalieren."
+          "en": "Keep a compact Login editor beside the sticky device preview, with saved-page actions in its toolbar and expandable help.",
+          "de_DE": "Kompakter Login-Bearbeitungsbereich neben der haftenden Gerätevorschau, mit Aktionen für den gespeicherten Stand in der Vorschauleiste und aufklappbaren Hilfen.",
+          "de_DE_formal": "Kompakter Login-Bearbeitungsbereich neben der haftenden Gerätevorschau, mit Aktionen für den gespeicherten Stand in der Vorschauleiste und aufklappbaren Hilfen."
         },
         {
           "category": "Fixed",

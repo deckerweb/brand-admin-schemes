@@ -139,3 +139,55 @@ dialog.bas-workflow-dialog:not([open]){display:none!important}
  .bas-root .bas-login-live{align-self:stretch}
  .bas-login-preview-dock{position:sticky;top:var(--bas-login-preview-top,120px);z-index:2;background:#fff;padding-bottom:1px}
 }
+
+/* Compact login editing keeps primary labels visible and optional help expandable. */
+.bas-login-preview-heading .bas-login-preview-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.bas-login-preview-tools .button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:3px 9px;margin:0;font-size:12px;line-height:1.5;text-decoration:none}
+.bas-login-preview-tools .bas-device-buttons .button{width:36px;padding:4px}
+.bas-login-preview-heading #bas-login-draft-status{flex-basis:100%;margin:0;color:#646970;font-size:12px;font-weight:400}
+.bas-login-edit .bas-login-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin-top:12px}
+.bas-login-edit .bas-login-controls .bas-login-alignment .button{font-size:12px;padding:2px 6px;min-height:32px}
+.bas-login-edit .bas-login-align-buttons{gap:4px}
+.bas-login-edit .bas-login-controls .bas-login-align-buttons{flex-wrap:nowrap}
+.bas-login-edit .bas-login-controls .bas-login-align-buttons svg{width:15px;height:15px}
+.bas-login-edit .bas-login-controls .bas-login-align-buttons .button>span:not(.bas-login-tooltip){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bas-login-edit .bas-login-controls select{font-size:13px}
+.bas-login-edit .bas-login-detail{margin-top:12px}
+.bas-login-edit .bas-login-detail>summary{padding:10px 0}
+.bas-login-edit .bas-login-media{grid-template-columns:1fr!important;gap:12px;margin:12px 0}
+.bas-login-edit .bas-login-media>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 10px;align-items:center}
+.bas-login-edit .bas-login-media-thumb{grid-column:1;grid-row:1;width:64px;height:56px;padding:4px;margin:0;box-sizing:border-box;font-size:10px}
+.bas-login-edit .bas-login-media-info{grid-column:2;min-width:0}
+.bas-login-edit .bas-login-media-info strong{margin:0 0 4px;font-size:12px}
+.bas-login-media-actions{display:flex;flex-wrap:wrap;gap:5px}
+.bas-login-media-actions .button{font-size:12px;min-height:30px;padding:1px 8px}
+.bas-login-edit .bas-login-media>div>.description,.bas-login-edit .bas-login-media>div>.bas-login-help,.bas-login-edit .bas-login-media>div>.bas-login-svg{grid-column:1/-1}
+.bas-login-edit .bas-login-sliders{display:grid;grid-template-columns:1fr;gap:10px}
+.bas-login-edit .bas-login-sliders>label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+.bas-login-slider-caption{grid-column:1;grid-row:1}
+.bas-login-edit .bas-login-sliders output{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+.bas-login-edit .bas-login-sliders input[type=range]{grid-column:1/-1;grid-row:2;width:100%;margin:0}
+.bas-login-edit .bas-login-gradient-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.bas-login-edit .bas-login-gradient-swatch{height:28px}
+.bas-login-edit .bas-login-gradient-option{font-size:11px;padding:4px;gap:4px}
+.bas-login-edit .bas-login-gradient-picker{margin-top:8px}
+.bas-login-edit .bas-login-text-settings label{margin:8px 0 4px}
+.bas-login-edit .bas-login-brand-options{margin-top:12px}
+.bas-login-edit .bas-login-brand-options .button{font-size:12px;padding-inline:8px;min-height:32px}
+.bas-login-edit .bas-login-help{margin:4px 0 8px}
+.bas-login-help>summary{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;color:#50575e;cursor:pointer;list-style:none;border-radius:4px}
+.bas-login-help>summary::-webkit-details-marker{display:none}
+.bas-login-help>summary:hover{background:#f0f0f1}
+.bas-login-help>summary:focus-visible{outline:2px solid #2271b1;outline-offset:2px}
+.bas-login-help[open]>p.description{margin:4px 0 8px!important;font-size:12px}
+.bas-login-edit .bas-login-color-options{padding-top:12px;margin-top:12px}
+.bas-login-edit .bas-login-color-options>.bas-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+.bas-login-edit .bas-login-color-options .bas-color-open{font-size:12px;padding-inline:6px}
+.bas-login-edit .bas-login-section-reset{margin-top:14px}
+@media(max-width:600px){.bas-login-preview-heading .bas-login-preview-tools{justify-content:flex-start}.bas-login-edit .bas-login-controls{grid-template-columns:1fr 1fr}.bas-login-preview-tools .button{font-size:12px}}
+
+.bas-has-tooltip{position:relative;overflow:visible!important}
+.bas-has-tooltip .bas-login-tooltip{display:none;position:absolute;z-index:5;top:100%;left:50%;transform:translateX(-50%);padding:5px 8px;max-width:180px;width:max-content;border-radius:4px;background:#1d2327;color:#fff;font-size:12px;font-weight:400;line-height:1.4;white-space:normal;pointer-events:auto;box-shadow:0 2px 6px #0002}
+.bas-has-tooltip:hover .bas-login-tooltip,.bas-has-tooltip:focus .bas-login-tooltip{display:block}
+
+.bas-has-tooltip.bas-tooltip-dismissed .bas-login-tooltip{display:none!important}
