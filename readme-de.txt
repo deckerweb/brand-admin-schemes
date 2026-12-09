@@ -161,7 +161,7 @@ Veröffentlichungsdatum nicht dokumentiert
 * Verbessert: Fünf thematische Einstellungs-Tabs mit eigenem Login-Bereich und gemeinsamem Entwurf, Speichern und Rückgängig.
 * Verbessert: Deutsche Übersetzungen zusätzlich als PHP-Sprachkataloge.
 * Verbessert: Plugin-Details, Newsletter und Footer-Links folgen der aktiven Admin-Sprache.
-* Verbessert: Verfügbare Breite im Login-Tab nutzen; Desktop-, Tablet- und Mobilvorschauen mit konsistenten Layoutproportionen skalieren.
+* Verbessert: Verfügbare Breite im Login-Tab nutzen, die Vorschau auf breiten Bildschirmen neben den Einstellungen sichtbar halten und Geräteansichten mit konsistenten Proportionen skalieren.
 * Behoben: Login-Hinweise, Datenschutzlink und Sprachauswahl bei zentrierter Ausrichtung mittig darstellen; Formularfelder bleiben linksbündig.
 * Behoben: Kontrast-Aktionen auch auf schmalen Bildschirmen lesbar darstellen.
 

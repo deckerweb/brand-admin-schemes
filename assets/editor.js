@@ -176,7 +176,7 @@ function arrangeTabs(){if(setupStep)return;const nav=root.querySelector('.bas-se
 /** Keep login controls beside their preview, with optional settings in persistent native details.
  * @returns {void}
  */
-function arrangeLogin(){const panel=root.querySelector('#bas-section-login'),layout=document.createElement('div'),controls=document.createElement('div'),preview=document.createElement('div');layout.className='bas-login-columns';controls.className='bas-login-edit';preview.className='bas-login-live';let inPreview=false;for(const child of [...panel.children]){if(child.classList.contains('bas-login-preview-heading'))inPreview=true;(inPreview?preview:controls).append(child);}const audit=document.createElement('div');audit.id='bas-login-contrast-audit';audit.innerHTML=contrastPanel('login');preview.append(audit);audit.querySelectorAll('[data-contrast-apply]').forEach(b=>b.onclick=()=>applyContrast(Number(b.dataset.contrastApply)));layout.append(controls,preview);panel.append(layout);
+function arrangeLogin(){const panel=root.querySelector('#bas-section-login'),layout=document.createElement('div'),controls=document.createElement('div'),preview=document.createElement('div');layout.className='bas-login-columns';controls.className='bas-login-edit';preview.className='bas-login-live';let inPreview=false;for(const child of [...panel.children]){if(child.classList.contains('bas-login-preview-heading'))inPreview=true;(inPreview?preview:controls).append(child);}const audit=document.createElement('div');audit.id='bas-login-contrast-audit';audit.innerHTML=contrastPanel('login');preview.append(audit);audit.querySelectorAll('[data-contrast-apply]').forEach(b=>b.onclick=()=>applyContrast(Number(b.dataset.contrastApply)));const dock=document.createElement('div');dock.className='bas-login-preview-dock';for(const node of [...preview.children]){if(node.classList.contains('bas-login-preview-heading')||node.id==='bas-login-preview')dock.append(node);}preview.prepend(dock);layout.append(controls,preview);panel.append(layout);
  const groups=[['images','Logo & images',['.bas-login-brand-options','.bas-login-media','.bas-login-sliders']],['texts','Text & quote',['.bas-login-text-settings','.bas-login-quote-fields']],['colors','Colors & background',['.bas-login-gradient-picker','.bas-login-color-options']]];
  for(const [id,title,selectors] of groups){const details=document.createElement('details');details.dataset.basDetail='login-'+id;details.className='bas-login-detail';details.open=detailState[details.dataset.basDetail]??id==='images';const summary=document.createElement('summary');summary.textContent=t(title);details.append(summary);for(const selector of selectors){const node=controls.querySelector(selector);if(node)details.append(node);}controls.append(details);}
 }
@@ -320,7 +320,7 @@ function loginPanel(){const layout=state.login_layout||'left',mode=state.login_c
  * Scale each draft device as one composition, without changing its viewport geometry.
  * @returns {void}
  */
-function fitLoginPreviews(){document.querySelectorAll('.bas-login-preview-viewport').forEach(viewport=>{const device=viewport.firstElementChild;if(!device||!viewport.clientWidth)return;const width=device.classList.contains('bas-device-mobile')?390:device.classList.contains('bas-device-tablet')?768:1440;device.style.width=width+'px';const scale=Math.min(1,viewport.clientWidth/width);device.style.transform=`scale(${scale})`;viewport.style.height=Math.ceil(device.offsetHeight*scale)+'px';});}
+function fitLoginPreviews(){const bar=root.querySelector('.bas-sticky'),top=bar?parseFloat(getComputedStyle(bar).top)+bar.getBoundingClientRect().height+12:44;root.style.setProperty('--bas-login-preview-top',top+'px');document.querySelectorAll('.bas-login-preview-viewport').forEach(viewport=>{const device=viewport.firstElementChild;if(!device||!viewport.clientWidth)return;const width=device.classList.contains('bas-device-mobile')?390:device.classList.contains('bas-device-tablet')?768:1440;device.style.width=width+'px';const dock=viewport.closest('.bas-login-preview-dock'),heading=dock?.querySelector('.bas-login-preview-heading'),available=dock&&matchMedia('(min-width:1201px)').matches?Math.max(120,Math.min(window.innerHeight,dock.parentElement.getBoundingClientRect().bottom)-top-(heading?.getBoundingClientRect().height||0)-40):Infinity;const scale=Math.min(1,viewport.clientWidth/width,available/device.offsetHeight);device.style.transform=`scale(${scale})`;viewport.style.height=Math.ceil(device.offsetHeight*scale)+'px';});}
 /**
  * Show the public saved login page in an inert, sandboxed frame. No settings or session actions run.
  * @returns {void}
@@ -329,6 +329,8 @@ function showSavedLoginPreview(){if(typeof HTMLDialogElement==='undefined'||type
 const loginPreviewObserver=typeof ResizeObserver==='function'?new ResizeObserver(fitLoginPreviews):null;
 if(loginPreviewObserver)loginPreviewObserver.observe(root);
 window.addEventListener('resize',fitLoginPreviews);
+let loginPreviewFitFrame=0;
+window.addEventListener('scroll',()=>{if(loginPreviewFitFrame)return;loginPreviewFitFrame=requestAnimationFrame(()=>{loginPreviewFitFrame=0;fitLoginPreviews();});},{passive:true});
 
 /**
  * Refresh the draft login composition and its contrast checks.

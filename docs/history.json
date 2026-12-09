@@ -38,9 +38,9 @@
         },
         {
           "category": "Improved",
-          "en": "Use the available width in the Login tab and scale desktop, tablet and mobile previews with consistent layout proportions.",
-          "de_DE": "Verfügbare Breite im Login-Tab nutzen; Desktop-, Tablet- und Mobilvorschauen mit konsistenten Layoutproportionen skalieren.",
-          "de_DE_formal": "Verfügbare Breite im Login-Tab nutzen; Desktop-, Tablet- und Mobilvorschauen mit konsistenten Layoutproportionen skalieren."
+          "en": "Use the available width in the Login tab, keep its preview visible beside the settings on wide screens, and scale device previews with consistent layout proportions.",
+          "de_DE": "Verfügbare Breite im Login-Tab nutzen, die Vorschau auf breiten Bildschirmen neben den Einstellungen sichtbar halten und Geräteansichten mit konsistenten Proportionen skalieren.",
+          "de_DE_formal": "Verfügbare Breite im Login-Tab nutzen, die Vorschau auf breiten Bildschirmen neben den Einstellungen sichtbar halten und Geräteansichten mit konsistenten Proportionen skalieren."
         },
         {
           "category": "Fixed",

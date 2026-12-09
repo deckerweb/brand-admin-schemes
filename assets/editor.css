@@ -133,3 +133,9 @@ dialog.bas-workflow-dialog:not([open]){display:none!important}
 .bas-workflow-dialog .bas-actions form{margin:0}
 
 .bas-workflow-dialog .bas-login-preview-viewport>.bas-login-device{height:auto!important}
+
+/* Keep the device composition beside the settings while scrolling. */
+@media(min-width:1201px){
+ .bas-root .bas-login-live{align-self:stretch}
+ .bas-login-preview-dock{position:sticky;top:var(--bas-login-preview-top,120px);z-index:2;background:#fff;padding-bottom:1px}
+}
