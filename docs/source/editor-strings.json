@@ -372,5 +372,16 @@
   "Administrators only",
   "All signed-in users with a toolbar",
   "Off",
-  "Administrators only is the default, including after updates. This applies to the frontend and backend toolbar. Technical details remain restricted to administrators."
+  "Administrators only is the default, including after updates. This applies to the frontend and backend toolbar. Technical details remain restricted to administrators.",
+  "Colors & schemes",
+  "Admin & toolbar",
+  "Login",
+  "Browser tabs",
+  "Templates & history",
+  "Branding sections",
+  "Logo & images",
+  "Text & quote",
+  "Colors & background",
+  "Color variables",
+  "Estimated text contrast. Other plugins can change the final appearance."
 ]

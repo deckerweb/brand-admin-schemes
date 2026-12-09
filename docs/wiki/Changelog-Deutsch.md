@@ -2,6 +2,15 @@
 
 [English](https://github.com/deckerweb/brand-admin-schemes/wiki/Changelog-English) · [Deutsch](https://github.com/deckerweb/brand-admin-schemes/wiki/Changelog-Deutsch)
 
+### 1.3.0 (Entwicklung)
+
+Veröffentlichungsdatum nicht dokumentiert
+
+- **Neu:** Farbvariablen und Paletten aus Breakdance, Oxygen 6+ und Divi 5 lesen.
+- **Verbessert:** Fünf thematische Einstellungs-Tabs mit eigenem Login-Bereich und gemeinsamem Entwurf, Speichern und Rückgängig.
+- **Verbessert:** Deutsche Übersetzungen zusätzlich als PHP-Sprachkataloge.
+- **Verbessert:** Plugin-Details, Newsletter und Footer-Links folgen der aktiven Admin-Sprache.
+
 ### 1.2.0
 
 2026-11-10

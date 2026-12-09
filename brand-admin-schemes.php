@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Brand Admin Schemes
  * Plugin URI: https://deckerwebplugins.com/en/plugins/brand-admin-schemes/
- * Description: Brand colors for your WordPress admin, login, toolbar and browser tabs. Use Core Framework, Bricks, ACSS or your own palette.
- * Version: 1.2.0
+ * Description: Brand colors for your WordPress admin, login, toolbar and browser tabs. Read WordPress and builder palettes or choose your own colors.
+ * Version: 1.3.0
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: David Decker – DECKERWEB
@@ -25,6 +25,7 @@ if ( version_compare( PHP_VERSION, '8.1', '<' ) ) { return; }
 
 define( 'BAS_PLUGIN_FILE', __FILE__ );
 define( 'BAS_PLUGIN_DIR', __DIR__ . '/' );
+require_once BAS_PLUGIN_DIR . 'includes/class-bas-admin-links.php';
 /**
  * Manages source palettes, saved admin schemes, the settings editor and toolbar colors.
  *
@@ -33,7 +34,7 @@ define( 'BAS_PLUGIN_DIR', __DIR__ . '/' );
  */
 final class BAS_Plugin {
 	/** Current package version, shared by assets and the settings footer. */
-	const VERSION = '1.2.0';
+	const VERSION = '1.3.0';
 	/**
 	 * Site option containing the editor state and saved schemes.
 	 * @var string
@@ -524,12 +525,21 @@ final class BAS_Plugin {
 		if ( !current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		echo '<div class="wrap bas-root"><div class="bas-page-heading"><img src="' . esc_url( plugins_url( 'assets-github/icon.svg', __FILE__ ) ) . '" alt="" width="56" height="56"><div><h1>' . esc_html__( 'Brand Admin Schemes', 'brand-admin-schemes' ) . '</h1><p>' . esc_html__( 'Your brand colors, from the admin and login to browser tabs.', 'brand-admin-schemes' ) . '</p></div></div><hr class="wp-header-end"><div id="bas-app"><p>' . esc_html__( 'Loading editor…', 'brand-admin-schemes' ) . '</p></div>';
+		echo '<div class="wrap bas-root">';
+		self::editor_header();
+		echo '<div id="bas-app"><p>' . esc_html__( 'Loading editor…', 'brand-admin-schemes' ) . '</p></div>';
 		if ( is_multisite() ) {
 			echo '<p class="description">' . esc_html__( 'Multisite: branding and media belong to this website. Network activation makes the plugin available on every site; it does not copy settings between sites.', 'brand-admin-schemes' ) . '</p>';
 		}
 		self::footer();
 		echo '</div>';
+	}
+
+	/** Render the shared branding header as one notice-safe identity unit.
+	 * @return void
+	 */
+	public static function editor_header(): void {
+		echo '<div class="bas-page-heading"><img src="' . esc_url( plugins_url( 'assets-github/icon.svg', __FILE__ ) ) . '" alt="" width="56" height="56"><div><h1>' . esc_html__( 'Brand Admin Schemes', 'brand-admin-schemes' ) . '</h1><p>' . esc_html__( 'Your brand colors, from the admin and login to browser tabs.', 'brand-admin-schemes' ) . '</p></div></div><hr class="wp-header-end">';
 	}
 
 	/**
@@ -549,7 +559,7 @@ final class BAS_Plugin {
 		$author_url = 'https://deckerwebplugins.com/' . ( \Deckerweb\BrandAdminSchemes\Changelog::is_german() ? 'de' : 'en' ) . '/';
 		$website_url = 'https://deckerwebplugins.com/' . ( \Deckerweb\BrandAdminSchemes\Changelog::is_german() ? 'de' : 'en' ) . '/plugins/brand-admin-schemes/';
 		$wiki_url = 'https://github.com/deckerweb/brand-admin-schemes/wiki/' . ( \Deckerweb\BrandAdminSchemes\Changelog::is_german() ? 'Deutsch' : 'English' );
-		echo '<footer class="bas-footer" aria-label="' . esc_attr__( 'Plugin information', 'brand-admin-schemes' ) . '"><div><strong>' . esc_html__( 'Brand Admin Schemes', 'brand-admin-schemes' ) . '</strong> <span>' . esc_html__( 'Version', 'brand-admin-schemes' ) . ' ' . esc_html( self::VERSION ) . '</span> · <a href="' . esc_url( \Deckerweb\BrandAdminSchemes\Changelog::url() ) . '" data-bas-document="changelog">' . esc_html__( 'Changelog', 'brand-admin-schemes' ) . '</a> · <a href="' . esc_url( $wiki_url ) . '">' . esc_html__( 'Documentation', 'brand-admin-schemes' ) . '</a><p>' . esc_html__( 'Your colors. Your WordPress.', 'brand-admin-schemes' ) . '</p></div><div><span>© 2022–2026 <a href="' . esc_url( $author_url ) . '" target="_blank" rel="noopener noreferrer">David Decker – DECKERWEB</a></span><a href="' . esc_url( $website_url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin website', 'brand-admin-schemes' ) . '</a></div></footer>';
+		echo '<footer class="bas-footer" aria-label="' . esc_attr__( 'Plugin information', 'brand-admin-schemes' ) . '"><div><strong>' . esc_html__( 'Brand Admin Schemes', 'brand-admin-schemes' ) . '</strong> <span>' . esc_html__( 'Version', 'brand-admin-schemes' ) . ' ' . esc_html( self::VERSION ) . '</span> · <a href="' . esc_url( \Deckerweb\BrandAdminSchemes\Changelog::url() ) . '" data-bas-document="changelog">' . esc_html__( 'Changelog', 'brand-admin-schemes' ) . '</a> · <a href="' . esc_url( $wiki_url ) . '">' . esc_html__( 'Documentation', 'brand-admin-schemes' ) . '</a><p>' . esc_html__( 'Your colors. Your WordPress.', 'brand-admin-schemes' ) . '</p></div><div><span>© 2022–2026 <a href="' . esc_url( $author_url ) . '" target="_blank" rel="noopener noreferrer">David Decker – DECKERWEB</a></span><a href="' . esc_url( $website_url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin website', 'brand-admin-schemes' ) . '</a><a href="https://github.com/deckerweb/brand-admin-schemes">' . esc_html__( 'GitHub repository', 'brand-admin-schemes' ) . '</a><a href="' . esc_url( \Deckerweb\BrandAdminSchemes\AdminLinks::newsletter() ) . '">' . esc_html__( 'Newsletter', 'brand-admin-schemes' ) . '</a></div></footer>';
 		\Deckerweb\BrandAdminSchemes\Changelog::dialog();
 	}
 
@@ -568,7 +578,7 @@ final class BAS_Plugin {
 				return $d;
 			}
 		}
-		$d['source'] = in_array( $raw['source'] ?? '', ['manual', 'bricks', 'core', 'acss', 'wordpress', 'elementor', 'oxygen-classic'], true ) ? $raw['source'] : 'manual';
+		$d['source'] = in_array( $raw['source'] ?? '', ['manual', 'bricks', 'core', 'acss', 'wordpress', 'elementor', 'oxygen-classic', 'breakdance', 'oxygen-6', 'divi'], true ) ? $raw['source'] : 'manual';
 		$d['palette'] = sanitize_text_field( (string)( $raw['palette'] ?? '' ) );
 		if ( isset( $raw['manual'] ) ) {
 			foreach ( $raw['manual'] as $value ) {

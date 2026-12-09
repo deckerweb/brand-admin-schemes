@@ -4,7 +4,7 @@ Tags: admin colors, branding, login, favicon, gutenberg
 Requires at least: 6.4
 Requires PHP: 8.1
 Tested up to: 7.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,10 +78,16 @@ Updates kommen direkt aus dem [DECKERWEB-Plugin-Repository auf GitHub](https://g
 Die [deutsche Wiki-Anleitung](https://github.com/deckerweb/brand-admin-schemes/wiki/Deutsch) und die [englische Wiki-Anleitung](https://github.com/deckerweb/brand-admin-schemes/wiki/English) erklären alle Einstellungen, Farbquellen, Login-Bilder, Tab-Icons und häufige Fragen. Der Footer der Einstellungsseite verlinkt die Anleitung in deiner Sprache und öffnet den jüngsten lokalen Verlauf mit einem Link zur vollständigen Historie. Deutsch ist enthalten und folgt der WordPress-Website- oder Benutzersprache.
 
 
+== Einstellungs-Tabs ==
+
+**Farben & Schemas** enthält Farbquellen, Farbzuordnung, Atmosphäre und gespeicherte Schemas. **Admin & Toolbar** steuert Benutzervorgaben, Toolbar-Farben und Umgebungsanzeige. **Login** bündelt Layout, Medien, Texte und Farben neben der Vorschau. **Browser-Tabs** enthält die Favicons. **Vorlagen & Verlauf** bündelt Website-/Netzwerkvorlagen, Import/Export und Wiederherstellung. Tabwechsel erhalten den Entwurf; **Alle Änderungen speichern** übernimmt alle Tabs.
+
+Breakdance 3+, Oxygen 6+ und Divi 5 liefern gespeicherte, deckende Einzelfarben. Transparenz, Verläufe sowie responsive oder dynamische Referenzen bleiben ausgeschlossen. Quellen erscheinen nur mit lesbaren Farben; Einstellungen der Provider werden nicht verändert. Divi liest derzeit das aktive Divi-5-Theme einschließlich Child-Themes; das separate Divi-Builder-Plugin ist nicht Bestandteil dieses Adapters.
+
 == Frequently Asked Questions ==
 
 = Welche Farbquellen kann ich verwenden? =
-WordPress / Site Editor, Elementor Free, Oxygen Classic, Bricks, Core Framework, Automatic.css oder eigene Farben. Eine Quelle erscheint nur mit auslesbaren Farben. Die Quellpalette wird nicht verändert; gespeicherte BAS-Farben bleiben auch ohne sie verfügbar.
+WordPress / Site Editor, Elementor Free, Oxygen Classic, Breakdance, Oxygen 6+, Divi 5, Bricks, Core Framework, Automatic.css oder eigene Farben. Eine Quelle erscheint nur mit auslesbaren Farben. Die Quellpalette wird nicht verändert; gespeicherte BAS-Farben bleiben auch ohne sie verfügbar.
 
 = Kann ich Branding auf einer anderen Website verwenden? =
 Eine portable Vorlage oder ein Agentur-ZIP exportieren. Portable Vorlagen schließen Bilder, Website-Texte, Kürzel und erzwungene Benutzervorgaben aus. Bilder auf der Zielwebsite auswählen. Beim Agenturimport werden Bilder sofort hinzugefügt; Einstellungen anschließend prüfen und speichern.
@@ -138,9 +144,22 @@ Deckende HEX- und kommagetrennte RGB-Farben werden in HEX umgewandelt. Teiltrans
 
 Unter Installationsumgebung stehen Nur Administratoren (Standard, auch nach einem Update), Alle angemeldeten Benutzer mit Toolbar und Aus zur Wahl. Die Auswahl gilt im Frontend und Backend. PHP-/Debug-Details bleiben Administratoren vorbehalten. Der Umgebungsmarker auf Favicons hat weiterhin seine eigene Einstellung.
 
+== Screenshots ==
+
+1. Eigener Login-Bereich mit Live-Vorschau.
+
 == Changelog ==
 
 Sieben jüngste Versionen; Wiki und lokaler vollständiger Verlauf erhalten alle dokumentierten Einträge.
+
+= 1.3.0 (Entwicklung) =
+
+Veröffentlichungsdatum nicht dokumentiert
+
+* Neu: Farbvariablen und Paletten aus Breakdance, Oxygen 6+ und Divi 5 lesen.
+* Verbessert: Fünf thematische Einstellungs-Tabs mit eigenem Login-Bereich und gemeinsamem Entwurf, Speichern und Rückgängig.
+* Verbessert: Deutsche Übersetzungen zusätzlich als PHP-Sprachkataloge.
+* Verbessert: Plugin-Details, Newsletter und Footer-Links folgen der aktiven Admin-Sprache.
 
 = 1.2.0 =
 
@@ -212,15 +231,6 @@ Sieben jüngste Versionen; Wiki und lokaler vollständiger Verlauf erhalten alle
 * Behoben: Ergänzt fehlende Updategrafiken, auch bei bereits gespeicherten Updateangeboten nach Installation dieser Version.
 * Sonstiges: Verwendet den gemeinsamen DECKERWEB GitHub-Updater V2 mit pluginspezifischer Prüfung von Paketidentität und Voraussetzungen.
 
-= 0.16.2 =
-
-2026-09-30
-
-* Verbessert: Überarbeitet alle vier Readmes mit verständlichen Funktionsübersichten, sieben kurzen FAQs und den letzten fünf Versionseinträgen.
-* Verbessert: Ergänzt ein deutsches GitHub-Banner und erweitert das zweisprachige Wiki um 49 thematisch gegliederte FAQ-Antworten je Sprache und vollständige Änderungsverläufe.
-* Verbessert: Ergänzt geprüfte Sprungmarken, stellt Browser-Tab-Favicons bei den Hauptfunktionen vor und erklärt GitHub-Updates über das reguläre WordPress-Updatesystem.
-* Sonstiges: Liefert die aktualisierte englische und deutsche Dokumentation mit diesem Release aus.
-
 == Über das Plugin ==
 
 Entwickelt von [**David Decker – DECKERWEB**](https://deckerwebplugins.com/), damit Kunden ihre Marke auf beiden Seiten des Logins wiedererkennen. Einige Ideen wurden seit 2022 in eigenen Snippets eingesetzt.
@@ -234,3 +244,5 @@ Eine Idee oder einen Fehler gefunden? [Melde dich auf GitHub](https://github.com
 == Berechtigungen für Tab-Icons ==
 
 Standardmäßig sehen nur angemeldete Benutzer mit `bas_view_context_icons` die kontextabhängigen Favicons; die Administratorrolle erhält diese Berechtigung einmalig. Über einen Rollen-Editor kannst du anderen Rollen oder Benutzern die Anzeige erlauben, ohne Zugriff auf Plugin-Einstellungen zu geben. Wähle **Alle, einschließlich Besucher** und speichere, um die Anzeige für alle freizugeben. Bei eingeschränkter Anzeige behalten Besucher das offizielle WordPress-Website-Icon. Unter **Verwenden und exportieren** kannst du jede erzeugte Gestaltung als SVG oder PNG mit 512 × 512 Pixeln herunterladen, als PNG in der Mediathek speichern oder als offizielles WordPress-Website-Icon übernehmen. Mediathek-Aktionen wirken sofort, unabhängig vom Einstellungsentwurf. Die Übernahme als Website-Icon erfordert eine Bestätigung, lässt den Umgebungsmarker weg und stellt den gespeicherten Frontend-Favicon-Modus auf das WordPress-Website-Icon um. Andere Entwürfe bleiben ungespeichert; bisherige Bilder bleiben in der Mediathek. SVG-Downloads erlauben keine SVG-Uploads.
+
+[Newsletter](https://deckerwebplugins.com/newsletter/?source=brand-admin-schemes&platform=github&lang=de)

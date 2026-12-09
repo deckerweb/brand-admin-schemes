@@ -4,12 +4,19 @@
 
 [English](https://github.com/deckerweb/brand-admin-schemes/wiki/English) · [Home](https://github.com/deckerweb/brand-admin-schemes/wiki)
 
-Die praktische Anleitung zu Brand Admin Schemes 1.2.0. Springe über das Inhaltsverzeichnis direkt zur gewünschten Einstellung.
+Die praktische Anleitung zu Brand Admin Schemes 1.3.0. Springe über das Inhaltsverzeichnis direkt zur gewünschten Einstellung.
 
 Benötigt WordPress 6.4+ und PHP 8.1+. Enthält Library 1.3.0 und Updater 2.4.0.
 
 
-![Markenfarben und verfügbare Quellpaletten](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/overview-de.png)
+![Markenfarben und verfügbare Quellpaletten](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/admin-tabs-de.png)
+
+## Einstellungs-Tabs
+
+Verwende **Farben & Schemas**, **Admin & Toolbar**, **Login**, **Browser-Tabs** und **Vorlagen & Verlauf**. Tabwechsel erhalten den Entwurf; **Alle Änderungen speichern** übernimmt alle Tabs. Login-Einstellungen stehen neben ihrer Vorschau; zusätzliche Details lassen sich aufklappen. Import/Export und Netzwerkvorlagen stehen unter Vorlagen & Verlauf. Netzwerkvorlagen werden weiterhin im Netzwerk-Admin verwaltet.
+
+Breakdance 3+, Oxygen 6+ und Divi 5 lesen gespeicherte, deckende Farben, ohne die Quelle zu verändern. Divi unterstützt derzeit das aktive Divi-5-Theme und Child-Themes. Dynamische Referenzen, Transparenz, responsive Werte und Verläufe bleiben ausgeschlossen.
+
 
 ## Inhaltsverzeichnis
 

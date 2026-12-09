@@ -2894,5 +2894,65 @@
   "Settings": {
     "de_DE": "Einstellungen",
     "de_DE_formal": "Einstellungen"
+  },
+  "Colors & schemes": {
+    "de_DE": "Farben & Schemas",
+    "de_DE_formal": "Farben & Schemas"
+  },
+  "Admin & toolbar": {
+    "de_DE": "Admin & Toolbar",
+    "de_DE_formal": "Admin & Toolbar"
+  },
+  "Login": {
+    "de_DE": "Login",
+    "de_DE_formal": "Login"
+  },
+  "Browser tabs": {
+    "de_DE": "Browser-Tabs",
+    "de_DE_formal": "Browser-Tabs"
+  },
+  "Templates & history": {
+    "de_DE": "Vorlagen & Verlauf",
+    "de_DE_formal": "Vorlagen & Verlauf"
+  },
+  "Branding sections": {
+    "de_DE": "Branding-Bereiche",
+    "de_DE_formal": "Branding-Bereiche"
+  },
+  "Logo & images": {
+    "de_DE": "Logo & Bilder",
+    "de_DE_formal": "Logo & Bilder"
+  },
+  "Text & quote": {
+    "de_DE": "Texte & Zitat",
+    "de_DE_formal": "Texte & Zitat"
+  },
+  "Colors & background": {
+    "de_DE": "Farben & Hintergrund",
+    "de_DE_formal": "Farben & Hintergrund"
+  },
+  "Color variables": {
+    "de_DE": "Farbvariablen",
+    "de_DE_formal": "Farbvariablen"
+  },
+  "View details": {
+    "de_DE": "Details anzeigen",
+    "de_DE_formal": "Details anzeigen"
+  },
+  "Newsletter": {
+    "de_DE": "Newsletter",
+    "de_DE_formal": "Newsletter"
+  },
+  "GitHub repository": {
+    "de_DE": "GitHub-Repository",
+    "de_DE_formal": "GitHub-Repository"
+  },
+  "Brand colors for your WordPress admin, login, toolbar and browser tabs.": {
+    "de_DE": "Markenfarben für WordPress-Admin, Login, Toolbar und Browser-Tabs.",
+    "de_DE_formal": "Markenfarben für WordPress-Admin, Login, Toolbar und Browser-Tabs."
+  },
+  "Estimated text contrast. Other plugins can change the final appearance.": {
+    "de_DE": "Geschätzter Textkontrast. Andere Plugins können die endgültige Darstellung verändern.",
+    "de_DE_formal": "Geschätzter Textkontrast. Andere Plugins können die endgültige Darstellung verändern."
   }
 }

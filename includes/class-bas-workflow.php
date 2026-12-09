@@ -230,7 +230,9 @@ final class Workflow {
 	public static function page(): void {
 		if ( ! current_user_can( 'manage_network_options' ) ) { return; }
 		$value = get_network_option( get_current_network_id(), 'bas_network_template', [] );
-		echo '<div class="wrap bas-root"><div class="bas-page-heading"><img src="' . esc_url( plugins_url( 'assets-github/icon.svg', BAS_PLUGIN_FILE ) ) . '" alt="" width="56" height="56"><h1>' . esc_html__( 'Brand Admin Schemes', 'brand-admin-schemes' ) . '</h1></div><hr class="wp-header-end"><h2>' . esc_html__( 'Branding starter template', 'brand-admin-schemes' ) . '</h2><p>' . esc_html__( 'Import a portable branding JSON. Apply it once to new websites or an explicitly selected empty website. Existing branding and personal colors are retained.', 'brand-admin-schemes' ) . '</p>';
+		echo '<div class="wrap bas-root">';
+		\BAS_Plugin::editor_header();
+		echo '<h2>' . esc_html__( 'Branding starter template', 'brand-admin-schemes' ) . '</h2><p>' . esc_html__( 'Import a portable branding JSON. Apply it once to new websites or an explicitly selected empty website. Existing branding and personal colors are retained.', 'brand-admin-schemes' ) . '</p>';
 
 		if ( ! empty( $value['settings'] ) ) {
 			echo '<section class="bas-panel" aria-labelledby="bas-stored-template"><h3 id="bas-stored-template">' . esc_html__( 'Saved starter template', 'brand-admin-schemes' ) . '</h3><dl><dt>' . esc_html__( 'Name', 'brand-admin-schemes' ) . '</dt><dd>' . esc_html( $value['name'] ?? $value['settings']['name'] ?? __( 'Branding starter template', 'brand-admin-schemes' ) ) . '</dd><dt>' . esc_html__( 'Status', 'brand-admin-schemes' ) . '</dt><dd>' . esc_html( ! empty( $value['enabled'] ) ? __( 'Enabled for new websites', 'brand-admin-schemes' ) : __( 'Saved; automatic use is disabled', 'brand-admin-schemes' ) ) . '</dd>';

@@ -64,6 +64,9 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
+msgid "Admin & toolbar"
+msgstr ""
+
 msgid "Admin buttons"
 msgstr ""
 
@@ -250,6 +253,9 @@ msgstr ""
 msgid "Brand colors create readable WordPress admin schemes."
 msgstr ""
 
+msgid "Brand colors for your WordPress admin, login, toolbar and browser tabs."
+msgstr ""
+
 msgid "Brand colors for your WordPress admin, login, toolbar and browser tabs. Use Core Framework, Bricks, ACSS or your own palette."
 msgstr ""
 
@@ -263,6 +269,9 @@ msgid "Branding display"
 msgstr ""
 
 msgid "Branding restored."
+msgstr ""
+
+msgid "Branding sections"
 msgstr ""
 
 msgid "Branding starter template"
@@ -290,6 +299,9 @@ msgid "Browser tab icons"
 msgstr ""
 
 msgid "Browser tab icons (favicons)"
+msgstr ""
+
+msgid "Browser tabs"
 msgstr ""
 
 msgid "Builder"
@@ -425,6 +437,15 @@ msgid "Color source"
 msgstr ""
 
 msgid "Color sources could not be loaded. Manual colors remain available."
+msgstr ""
+
+msgid "Color variables"
+msgstr ""
+
+msgid "Colors & background"
+msgstr ""
+
+msgid "Colors & schemes"
 msgstr ""
 
 msgid "Colors adapt to the visible toolbar. Custom colors keep their hue and change brightness only when needed for contrast."
@@ -670,6 +691,9 @@ msgstr ""
 msgid "Estimated text contrast for this scheme and login palette. Other plugins can change the final appearance."
 msgstr ""
 
+msgid "Estimated text contrast. Other plugins can change the final appearance."
+msgstr ""
+
 msgid "Everyone, including visitors"
 msgstr ""
 
@@ -773,6 +797,9 @@ msgid "GitHub Stars"
 msgstr ""
 
 msgid "GitHub release does not contain the plugin main file."
+msgstr ""
+
+msgid "GitHub repository"
 msgstr ""
 
 msgid "Global colors"
@@ -1108,6 +1135,9 @@ msgstr ""
 msgid "Log In"
 msgstr ""
 
+msgid "Login"
+msgstr ""
+
 msgid "Login background"
 msgstr ""
 
@@ -1121,6 +1151,9 @@ msgid "Login design"
 msgstr ""
 
 msgid "Login preview"
+msgstr ""
+
+msgid "Logo & images"
 msgstr ""
 
 msgid "Logo and background image are optional. The standard WordPress forms remain available."
@@ -1229,6 +1262,9 @@ msgid "New"
 msgstr ""
 
 msgid "New scheme"
+msgstr ""
+
+msgid "Newsletter"
 msgstr ""
 
 msgid "Next"
@@ -1762,7 +1798,13 @@ msgstr ""
 msgid "Template saved. Website branding is unchanged."
 msgstr ""
 
+msgid "Templates & history"
+msgstr ""
+
 msgid "Tertiary"
+msgstr ""
+
+msgid "Text & quote"
 msgstr ""
 
 msgid "Text color"
@@ -2084,6 +2126,9 @@ msgid "Verified first installations · Independent plugin updates"
 msgstr ""
 
 msgid "Version"
+msgstr ""
+
+msgid "View details"
 msgstr ""
 
 msgid "View plugins"

@@ -16,7 +16,7 @@ final class ColorProviders {
 	public static function read(): array {
 		$key = get_current_blog_id() . ':' . get_stylesheet() . ':' . determine_locale();
 		if ( isset( self::$memo[$key] ) ) { return self::$memo[$key]; }
-		return self::$memo[$key] = [ 'wordpress' => self::wordpress(), 'elementor' => self::elementor(), 'oxygen-classic' => self::oxygen() ];
+		return self::$memo[$key] = [ 'wordpress' => self::wordpress(), 'elementor' => self::elementor(), 'oxygen-classic' => self::oxygen(), 'breakdance' => self::breakdance( 'breakdance' ), 'oxygen-6' => self::breakdance( 'oxygen' ), 'divi' => self::divi() ];
 	}
 
 	/** Normalize solid source colors; never evaluate CSS variables or expressions.
@@ -86,7 +86,8 @@ final class ColorProviders {
 	private static function active( $file ): bool {
 		if ( ! is_string( $file ) ) { return false; }
 		$basename = plugin_basename( $file ); $local = get_option( 'active_plugins', [] );
-		$network = is_multisite() ? get_site_option( 'active_sitewide_plugins', [] ) : [];
+		$site = is_multisite() ? get_site( get_current_blog_id() ) : null;
+		$network = $site ? get_network_option( (int) $site->network_id, 'active_sitewide_plugins', [] ) : [];
 		return ( is_array( $local ) && in_array( $basename, $local, true ) ) || ( is_array( $network ) && isset( $network[$basename] ) );
 	}
 
@@ -119,6 +120,62 @@ final class ColorProviders {
 			$rows = array_filter( array_slice( $data['colors'], 0, 300 ), static fn( $row ) => is_array( $row ) && is_scalar( $row['set'] ?? null ) && (string) $row['set'] === $id );
 			$colors = self::colors( $rows, 'id', 'name', 'value' );
 			if ( $colors ) { $out[] = [ 'id' => $id, 'name' => is_string( $set['name'] ?? null ) ? substr( sanitize_text_field( $set['name'] ), 0, 160 ) : __( 'Global colors', 'brand-admin-schemes' ), 'colors' => $colors ]; }
+		}
+		return $out;
+	}
+
+	/** Read the active Breakdance-family product through its read-only palette APIs.
+	 * @param string $product Expected Breakdance mode, breakdance or oxygen.
+	 * @return array Named variable collections and the older global palette.
+	 */
+	private static function breakdance( string $product ): array {
+		if ( ! defined( 'BREAKDANCE_MODE' ) || $product !== BREAKDANCE_MODE || ! defined( '__BREAKDANCE_PLUGIN_FILE__' ) || ! self::active( __BREAKDANCE_PLUGIN_FILE__ ) || ! defined( '__BREAKDANCE_VERSION' ) || ! is_string( __BREAKDANCE_VERSION ) || ! version_compare( __BREAKDANCE_VERSION, 'oxygen' === $product ? '6.0' : '3.0', '>=' ) ) { return []; }
+		$groups = [];
+		try {
+			$variables = function_exists( '\\Breakdance\\Variables\\getVariables' ) ? \Breakdance\Variables\getVariables() : [];
+			foreach ( is_array( $variables ) ? array_slice( $variables, 0, 300 ) : [] as $row ) {
+				if ( ! is_array( $row ) || 'color' !== ( $row['type'] ?? '' ) || ! empty( $row['dynamicData'] ) ) { continue; }
+				// Only literal, nonresponsive solid colors are portable to an admin scheme.
+				$value = $row['value'] ?? null;
+				if ( is_array( $value ) && ! isset( $value['type'] ) ) { $value = $value['style'] ?? null; }
+				if ( ! self::hex( $value ) ) { continue; }
+				$collection = is_string( $row['collection'] ?? null ) ? substr( sanitize_text_field( $row['collection'] ), 0, 100 ) : '';
+				$row['value'] = $value;
+				$groups[$collection][] = $row;
+			}
+			$settings = function_exists( '\\Breakdance\\Data\\get_global_settings_array' ) ? \Breakdance\Data\get_global_settings_array() : [];
+		} catch ( \Throwable $error ) { return []; }
+		$out = [];
+		foreach ( $groups as $collection => $rows ) {
+			$colors = self::colors( $rows, 'id', 'label', 'value' );
+			if ( $colors ) { $out[] = [ 'id' => 'variables:' . $collection, 'name' => '' !== (string) $collection ? (string) $collection : __( 'Color variables', 'brand-admin-schemes' ), 'colors' => $colors ]; }
+		}
+		$legacy = is_array( $settings ) ? ( $settings['settings']['colors']['palette']['colors'] ?? [] ) : [];
+		$colors = self::colors( $legacy, 'cssVariableName', 'label', 'value' );
+		if ( $colors ) { $out[] = [ 'id' => 'global-palette', 'name' => __( 'Global colors', 'brand-admin-schemes' ), 'colors' => $colors ]; }
+		return $out;
+	}
+
+	/** Read Divi 5's persisted colors without its request-global theme caches or migrations.
+	 * @return array Literal active colors and variables for the current Divi website.
+	 */
+	private static function divi(): array {
+		$theme = wp_get_theme( get_template() );
+		if ( 'Divi' !== $theme->get( 'Name' ) || ! version_compare( (string) $theme->get( 'Version' ), '5.0', '>=' ) || ! class_exists( '\\ET\\Builder\\Packages\\GlobalData\\GlobalData' ) ) { return []; }
+		// Divi's public GlobalData getters memoize across switch_to_blog(); native site options do not.
+		$options = get_option( 'et_divi', [] );
+		$data = is_array( $options ) ? maybe_unserialize( $options['et_global_data'] ?? [] ) : [];
+		$variables = maybe_unserialize( get_option( 'et_divi_global_variables', [] ) );
+		$out = [];
+		foreach ( [ 'global-colors' => [ is_array( $data ) ? ( $data['global_colors'] ?? [] ) : [], 'color', __( 'Global colors', 'brand-admin-schemes' ) ], 'color-variables' => [ is_array( $variables ) ? ( $variables['colors'] ?? [] ) : [], 'value', __( 'Color variables', 'brand-admin-schemes' ) ] ] as $palette => [ $items, $field, $name ] ) {
+			$rows = [];
+			foreach ( is_array( $items ) ? array_slice( $items, 0, 300, true ) : [] as $id => $row ) {
+				if ( ! is_array( $row ) || 'active' !== ( $row['status'] ?? 'active' ) ) { continue; }
+				$row['id'] = $id;
+				$rows[] = $row;
+			}
+			$colors = self::colors( $rows, 'id', 'label', $field );
+			if ( $colors ) { $out[] = [ 'id' => $palette, 'name' => $name, 'colors' => $colors ]; }
 		}
 		return $out;
 	}

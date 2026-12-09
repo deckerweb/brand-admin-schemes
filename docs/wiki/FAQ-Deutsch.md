@@ -8,7 +8,7 @@ Antworten zu den Funktionen der aktuellen Version.
 
 ### Wie wähle ich eine Site-Editor-, Elementor- oder Oxygen-Classic-Palette?
 
-Öffne Einstellungen → Markenfarben im Admin → Farbquelle. Wähle WordPress / Site Editor, Elementor oder Oxygen Classic und eine Palette, ordne die Markenfarben zu, prüfe die Vorschläge und klicke auf Alle Änderungen speichern. Nur auslesbare Paletten erscheinen. Die ursprüngliche Quellpalette wird nicht verändert. Elementor Pro ist für die globalen Farben aus Elementor Free nicht erforderlich. Oxygen Classic 4.9.8 wird unterstützt; Oxygen 6 ist eine andere Integration. Ein gespeichertes Schema bleibt nach Abschalten der Quelle verfügbar.
+Öffne Einstellungen → Markenfarben im Admin → Farben & Schemas → Farbquelle. Wähle WordPress / Site Editor, Elementor, Oxygen Classic, Breakdance, Oxygen 6+ oder Divi 5 und eine Palette, ordne die Markenfarben zu, prüfe die Vorschläge und klicke auf Alle Änderungen speichern. Nur auslesbare Paletten erscheinen. Die ursprüngliche Quellpalette wird nicht verändert. Elementor Pro ist für die globalen Farben aus Elementor Free nicht erforderlich. Oxygen Classic 4.9.8 wird unterstützt; Oxygen 6+ hat einen eigenen Provider. Breakdance und Oxygen 6+ liefern gespeicherte Farbvariablen und ältere globale Paletten. Divi 5 liefert aktive gespeicherte globale Farben und Farbvariablen des Divi-Themes einschließlich Child-Themes. Nur deckende Einzelfarben; keine dynamischen, responsiven oder teiltransparenten Werte und keine Verläufe. Ein gespeichertes Schema bleibt nach Abschalten der Quelle verfügbar.
 
 ## Sichtbarkeit der Umgebung
 

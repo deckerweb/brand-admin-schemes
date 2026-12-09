@@ -8,7 +8,7 @@ Answers about the current version.
 
 ### How do I choose a Site Editor, Elementor, or Oxygen Classic palette?
 
-Open Settings → Brand Admin Schemes → Color source. Select WordPress / Site Editor, Elementor, or Oxygen Classic and a palette, map its colors to the brand roles, review the proposals, then Save all changes. Only usable palettes appear. The original provider palette is never changed. Elementor Pro is not required for the global colors provided by Elementor Free. Oxygen Classic 4.9.8 is supported; Oxygen 6 is a different integration. A saved scheme remains available after its provider is disabled.
+Open Settings → Brand Admin Schemes → Colors & schemes → Color source. Select WordPress / Site Editor, Elementor, Oxygen Classic, Breakdance, Oxygen 6+, or Divi 5 and a palette, map its colors to the brand roles, review the proposals, then Save all changes. Only usable palettes appear. The original provider palette is never changed. Elementor Pro is not required for the global colors provided by Elementor Free. Oxygen Classic 4.9.8 is supported; Oxygen 6+ has its own provider. Breakdance and Oxygen 6+ offer saved color variables and older global palettes. Divi 5 offers active saved global colors and color variables from the Divi theme, including child themes. Literal solid colors only; no dynamic, responsive or translucent values and no gradients. A saved scheme remains available after its provider is disabled.
 
 ## Environment visibility
 

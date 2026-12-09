@@ -7,3 +7,5 @@
 © 2022–2026 [David Decker – DECKERWEB](https://deckerwebplugins.com/).
 
 Plugin license / Plugin-Lizenz: [GPL v2 or later / GPL v2 oder höher](https://www.gnu.org/licenses/gpl-2.0.html).
+
+[Newsletter EN](https://deckerwebplugins.com/newsletter/?source=brand-admin-schemes&platform=github&lang=en) · [Newsletter DE](https://deckerwebplugins.com/newsletter/?source=brand-admin-schemes&platform=github&lang=de)

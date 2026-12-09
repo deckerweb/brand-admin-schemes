@@ -11,10 +11,15 @@ def compile_mo(messages):
  return struct.pack('<7I',0x950412de,0,n,28,28+8*n,0,base)+b''.join(struct.pack('<2I',l,base+o)for l,o in ki)+b''.join(struct.pack('<2I',l,second+o)for l,o in vi)+ids+strings
 for locale in ['de_DE','de_DE_formal']:
  d={k:v[locale]for k,v in data.items()};assert all(d.values())
- d['']='Project-Id-Version: Brand Admin Schemes '+version+'\nPO-Revision-Date: 2026-10-05 16:00+0200\nLast-Translator: David Decker – DECKERWEB\nLanguage: '+locale+'\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n'
+ d['']='Project-Id-Version: Brand Admin Schemes '+version+'\nPO-Revision-Date: 2026-12-09 12:00+0100\nLast-Translator: David Decker – DECKERWEB\nLanguage: '+locale+'\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n'
  base=P/'languages'/('brand-admin-schemes-'+locale)
  base.with_suffix('.po').write_text('\n\n'.join('msgid '+json.dumps(k,ensure_ascii=False)+'\nmsgstr '+json.dumps(v,ensure_ascii=False)for k,v in sorted(d.items()))+'\n')
  base.with_suffix('.mo').write_bytes(compile_mo(d))
+ def php_string(value):return "'"+value.replace('\\','\\\\').replace("'","\\'")+"'"
+ catalog={'project-id-version':'Brand Admin Schemes '+version,'language':locale,'plural-forms':'nplurals=2; plural=(n != 1);'}
+ body=',\n'.join(php_string(k)+' => '+php_string(v) for k,v in catalog.items())
+ messages=',\n'.join(php_string(k)+' => '+php_string(v) for k,v in sorted(d.items()) if k)
+ base.with_suffix('.l10n.php').write_text("<?php\n/** German runtime translations, generated from the shared message source. */\nreturn [\n"+body+",\n'messages' => [\n"+messages+"\n],\n];\n")
 (P/'languages/brand-admin-schemes.pot').write_text('\n\n'.join('msgid '+json.dumps(k,ensure_ascii=False)+'\nmsgstr ""'for k in sorted(data))+'\n')
 terms=['Color scheme','Brand strength','Mood','Changelog','Save all changes','Website browser tab','WordPress admin browser tab','Builder editor browser tab','Your colors. Your WordPress.','Complete changelog','Unpublished test build']
 rows='| EN | Deutsch (Du) | Deutsch (Sie) |\n|---|---|---|\n'

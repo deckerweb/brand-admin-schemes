@@ -1,10 +1,12 @@
+> Release prepared; publication pending.
+
 # Brand Admin Schemes
 
 ![Brand Admin Schemes plugin banner](assets-github/banner-github-1280x640.png)
 
 **Your colors. Your WordPress.** Turn a few brand colors into a familiar WordPress admin, a welcoming login screen, and browser tabs you can tell apart. Use WordPress / Site Editor, Elementor, Oxygen Classic, Core Framework, Bricks Builder, Automatic.css, or your own palette. Explore the mood and brand strength, preview, then save. No CSS homework.
 
-**Version:** 1.2.0 · **Requires:** WordPress 6.4+ / PHP 8.1+ · **License:** GPL v2 or later
+**Version:** 1.3.0 · **Requires:** WordPress 6.4+ / PHP 8.1+ · **License:** GPL v2 or later
 
 [Website](https://deckerwebplugins.com/en/plugins/brand-admin-schemes/) · [Download](https://github.com/deckerweb/brand-admin-schemes/releases/latest) · [User guide](https://github.com/deckerweb/brand-admin-schemes/wiki/English) · [Deutsch](README-de.md)
 
@@ -37,7 +39,7 @@
 
 ## See it in action
 
-![Choose brand colors from a WordPress palette](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/overview-en.png)
+![Choose brand colors from a WordPress palette](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/admin-tabs-en.png)
 
 Choose a source palette, review the colors, and save your own admin scheme.
 
@@ -99,9 +101,15 @@ The [English wiki guide](https://github.com/deckerweb/brand-admin-schemes/wiki/E
 
 <a name="faq"></a>
 
+## Settings tabs
+
+Use **Colors & schemes** for palette sources, color mapping, atmosphere and saved schemes. **Admin & toolbar** controls user defaults, toolbar colors and environment visibility. **Login** has its own layout, media, text and color settings beside the preview. **Browser tabs** groups favicons. **Templates & history** includes reusable website/network templates, import/export and restore actions. Tab changes retain the draft; **Save all changes** applies every tab.
+
+Breakdance 3+, Oxygen 6+ and Divi 5 supply saved literal solid colors. Unsupported transparency, gradients, responsive or dynamic references are omitted. Sources appear only when readable colors exist. Provider settings are never changed. Divi currently reads the active Divi 5 theme, including child themes; the standalone Divi Builder plugin is not part of this adapter.
+
 ## FAQ
 
-**Which color providers can I use?** WordPress / Site Editor, Elementor Free, Oxygen Classic, Bricks, Core Framework, Automatic.css, or manual colors. A provider appears only when usable colors are available. The source palette is read without being changed; saved BAS colors remain available without it.
+**Which color providers can I use?** WordPress / Site Editor, Elementor Free, Oxygen Classic, Breakdance, Oxygen 6+, Divi 5, Bricks, Core Framework, Automatic.css, or manual colors. A provider appears only when usable colors are available. The source palette is read without being changed; saved BAS colors remain available without it.
 
 **Can I reuse branding on another website?** Export a portable template or an agency ZIP. Portable templates omit images, website text, initials and forced user defaults. Choose local images on the destination. An agency import adds images immediately; its settings still require review and saving.
 
@@ -154,9 +162,24 @@ Solid HEX and comma-separated RGB colors are normalized to HEX. Translucent valu
 
 Under Installation environment, choose Administrators only (default, also after an update), All signed-in users with a toolbar, or Off. The choice applies to both frontend and backend. PHP/debug details remain administrator-only. The favicon environment marker has its own unchanged setting.
 
+## Screenshots
+
+1. Dedicated login settings with a live preview.
+
+![Dedicated login settings with a live preview.](docs/screenshots/login-tabs-en.png)
+
 ## Changelog
 
 Seven recent versions; the Wiki and local full history retain all documented entries.
+
+### 1.3.0 (development)
+
+Release date not recorded
+
+- **New:** Read color variables and palettes from Breakdance, Oxygen 6+ and Divi 5.
+- **Improved:** Five themed settings tabs keep login design separate and preserve one shared draft, save and undo workflow.
+- **Improved:** German translations also ship as PHP translation catalogs.
+- **Improved:** Plugin details, newsletter and footer links follow the current administration language.
 
 ### 1.2.0
 
@@ -228,15 +251,6 @@ Seven recent versions; the Wiki and local full history retain all documented ent
 - **Fixed:** Restores missing update artwork, including already cached update offers after this version is installed.
 - **Misc:** Uses the shared DECKERWEB GitHub Updater V2 with plugin-scoped package identity and requirements checks.
 
-### 0.16.2
-
-2026-09-30
-
-- **Improved:** Refreshes all four readmes with clear feature summaries, seven short FAQs, and the latest five version entries.
-- **Improved:** Adds a German GitHub banner and expands the bilingual Wiki with 49 themed FAQ answers per language and complete changelogs.
-- **Improved:** Adds checked contents links, presents browser-tab favicons alongside the main features, and explains GitHub updates through the regular WordPress update system.
-- **Misc:** Packages the updated English and German documentation with this release.
-
 ## About
 
 Built by [**David Decker – DECKERWEB**](https://deckerwebplugins.com/) to make client sites feel familiar on both sides of the login screen. Ideas behind the plugin grew from snippets used since 2022.
@@ -246,3 +260,5 @@ The scheme styles the WordPress admin shell; third-party CSS can affect individu
 Have an idea or found an issue? [Let us know on GitHub](https://github.com/deckerweb/brand-admin-schemes/issues).
 
 © 2022–2026 David Decker – DECKERWEB · [GPL v2 or later](LICENSE)
+
+[Newsletter](https://deckerwebplugins.com/newsletter/?source=brand-admin-schemes&platform=github&lang=en)
