@@ -9,7 +9,7 @@ A practical guide to Brand Admin Schemes 1.3.0. Use the contents below to jump t
 Requires WordPress 6.4+ and PHP 8.1+. Includes Library 1.3.0 and Updater 2.4.0.
 
 
-![Brand colors and available source palettes](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/admin-tabs-en.png)
+![Brand colors and available source palettes](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/settings-colors-en.png)
 
 ## Settings tabs
 
@@ -200,4 +200,9 @@ Network activation makes BAS available across the network. Branding and personal
 
 Use [Issues](https://github.com/deckerweb/brand-admin-schemes/issues) for bugs and [Discussions](https://github.com/deckerweb/brand-admin-schemes/discussions) for questions. Report vulnerabilities [privately](https://github.com/deckerweb/brand-admin-schemes/security/advisories/new); see the [security policy](https://github.com/deckerweb/brand-admin-schemes/security/policy).
 
-This is an unpublished test version. See the [palette provider guide](https://github.com/deckerweb/brand-admin-schemes/blob/main/docs/PROVIDERS.md).
+See the [palette provider guide](https://github.com/deckerweb/brand-admin-schemes/blob/main/docs/PROVIDERS.md).
+
+
+## Settings at a glance
+
+[Settings at a glance](https://github.com/deckerweb/brand-admin-schemes/wiki/Settings-English)

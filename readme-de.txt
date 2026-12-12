@@ -3,7 +3,7 @@ Contributors: deckerweb
 Tags: admin colors, branding, login, favicon, gutenberg
 Requires at least: 6.4
 Requires PHP: 8.1
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ Markenfarben für WordPress-Admin, Login, Toolbar und Browser-Tabs.
 
 == Description ==
 
-**Deine Farben. Dein WordPress.** Wenige Markenfarben genügen für einen vertrauten WordPress-Admin, einen schönen Login und Browser-Tabs, die du sofort auseinanderhalten kannst. Verwende Core Framework, Bricks Builder, Automatic.css oder deine eigene Palette. Atmosphäre und Markennähe ausprobieren, Vorschau prüfen, speichern. Kein eigenes CSS nötig.
+**Deine Farben. Dein WordPress.** Wenige Markenfarben genügen für einen vertrauten WordPress-Admin, einen schönen Login und Browser-Tabs, die du sofort auseinanderhalten kannst. Verwende WordPress / Website-Editor, Elementor Free, Oxygen Classic, Breakdance, Oxygen 6+, Divi 5, Core Framework, Bricks Builder, Automatic.css oder deine eigene Palette. Atmosphäre und Markennähe ausprobieren, Vorschau prüfen, speichern. Kein eigenes CSS nötig.
 
 
 [Website](https://deckerwebplugins.com/de/plugins/brand-admin-schemes/) · [Download](https://github.com/deckerweb/brand-admin-schemes/releases/latest) · [Anleitung](https://github.com/deckerweb/brand-admin-schemes/wiki/Deutsch) · [English](README.md)
@@ -20,7 +20,7 @@ Markenfarben für WordPress-Admin, Login, Toolbar und Browser-Tabs.
 == Auf einen Blick ==
 
 * Den Admin vertraut gestalten: vier Atmosphären, ein Regler für die Markennähe, Vorschau per Hover und Tastatur sowie bis zu 30 benannte Schemas.
-* Vorhandene Farben nutzen: optionale Anbindungen an Core Framework, Bricks und ACSS; eigene Farben funktionieren immer.
+* Vorhandene Farben nutzen: Paletten aus WordPress / Website-Editor, Elementor Free, Oxygen Classic, Breakdance, Oxygen 6+, Divi 5, Core Framework, Bricks und ACSS; eigene Farben funktionieren immer.
 * Kunden willkommen heißen: responsive Login-Layouts, Logo oder kleines Banner, Hintergrundfoto oder neun sanfte Verläufe, eigene Texte und ein optionales Zitat.
 * Browser-Tabs sofort erkennen: unterschiedliche Favicons für Website, Admin und erkannten Builder-Editor.
 * Die Umgebung im Blick behalten: kompakte Badges für Lokal, Entwicklung, Staging und Live in der Frontend- und Backend-Toolbar, mit passenden Farben und optionalen Favicon-Markern.
@@ -84,6 +84,8 @@ Die [deutsche Wiki-Anleitung](https://github.com/deckerweb/brand-admin-schemes/w
 
 Breakdance 3+, Oxygen 6+ und Divi 5 liefern gespeicherte, deckende Einzelfarben. Transparenz, Verläufe sowie responsive oder dynamische Referenzen bleiben ausgeschlossen. Quellen erscheinen nur mit lesbaren Farben; Einstellungen der Provider werden nicht verändert. Divi liest derzeit das aktive Divi-5-Theme einschließlich Child-Themes; das separate Divi-Builder-Plugin ist nicht Bestandteil dieses Adapters.
 
+[Alle fünf Einstellungs-Tabs kennenlernen](https://github.com/deckerweb/brand-admin-schemes/wiki/Settings-Deutsch) — Screenshots und praktische Schritte für jeden Tab, einschließlich Entwurfswiederherstellung, Änderungsprüfung und Netzwerkvorlagen.
+
 == Frequently Asked Questions ==
 
 = Welche Farbquellen kann ich verwenden? =
@@ -144,17 +146,13 @@ Deckende HEX- und kommagetrennte RGB-Farben werden in HEX umgewandelt. Teiltrans
 
 Unter Installationsumgebung stehen Nur Administratoren (Standard, auch nach einem Update), Alle angemeldeten Benutzer mit Toolbar und Aus zur Wahl. Die Auswahl gilt im Frontend und Backend. PHP-/Debug-Details bleiben Administratoren vorbehalten. Der Umgebungsmarker auf Favicons hat weiterhin seine eigene Einstellung.
 
-== Screenshots ==
-
-1. Eigener Login-Bereich mit Live-Vorschau.
-
 == Changelog ==
 
 Sieben jüngste Versionen; Wiki und lokaler vollständiger Verlauf erhalten alle dokumentierten Einträge.
 
-= 1.3.0 (Entwicklung) =
+= 1.3.0 =
 
-Veröffentlichungsdatum nicht dokumentiert
+
 
 * Neu: Farbvariablen und Paletten aus Breakdance, Oxygen 6+ und Divi 5 lesen.
 * Neu: Gespeicherten WordPress-Login zusätzlich zum neuen Browser-Tab in einem nicht bedienbaren Vorschaudialog ansehen.
@@ -172,6 +170,7 @@ Veröffentlichungsdatum nicht dokumentiert
 * Verbessert: Vorlagenübernahme zusammenfassen und dabei lokale Bilder, Website-Texte, Kürzel und Sichtbarkeitseinstellungen erhalten.
 * Behoben: Login-Hinweise, Datenschutzlink und Sprachauswahl bei zentrierter Ausrichtung mittig darstellen; Formularfelder bleiben linksbündig.
 * Behoben: Kontrast-Aktionen auch auf schmalen Bildschirmen lesbar darstellen.
+* Sonstiges: Erfolgreich mit WordPress 7.2 getestet.
 
 = 1.2.0 =
 

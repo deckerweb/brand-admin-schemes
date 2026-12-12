@@ -12,6 +12,7 @@ def label(h,lang):
  suffix=(' (development)' if lang=='en' else ' (Entwicklung)')
  return h.get('label',{}).get(lang,h['version'])+(suffix if h['status']=='development' else '')
 def date(h,lang):
+ if h['version']==D['version'] and h['status']=='release' and not h['date']:return ''
  if h['status']=='prepared':return 'Release prepared; publication pending' if lang=='en' else 'Release vorbereitet; Veröffentlichung steht noch aus'
  if h['date']:return h['date']+(' · test build, unpublished' if lang=='en' else ' · Teststand, unveröffentlicht') if h['status']=='development' else h['date']
  return 'Release date not recorded' if lang=='en' else 'Veröffentlichungsdatum nicht dokumentiert'
@@ -48,7 +49,7 @@ for lang in ['en','de']:
  if D.get('publication_state')=='released':prefix=re.sub(r'^> .*\n\n','',prefix,count=1)
  md=prefix.replace('{{FAQ}}',faq)+screenshot+'## Changelog\n\n'+note+'\n\n'+history(short,lang)+'\n'+r['suffix']
  (P/('README.md'if lang=='en'else'README-de.md')).write_text(md)
- header='=== Brand Admin Schemes ===\nContributors: deckerweb\nTags: admin colors, branding, login, favicon, gutenberg\nRequires at least: 6.4\nRequires PHP: 8.1\nTested up to: 7.1\nStable tag: '+D['version']+'\nLicense: GPLv2 or later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\n\n'
+ header='=== Brand Admin Schemes ===\nContributors: deckerweb\nTags: admin colors, branding, login, favicon, gutenberg\nRequires at least: 6.4\nRequires PHP: 8.1\nTested up to: 7.2\nStable tag: '+D['version']+'\nLicense: GPLv2 or later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\n\n'
  (P/('readme.txt'if lang=='en'else'readme-de.txt')).write_text(header+('Brand colors for the WordPress admin, login, toolbar and browser tabs.' if lang=='en' else 'Markenfarben für WordPress-Admin, Login, Toolbar und Browser-Tabs.')+'\n\n== Description ==\n\n'+text_readme(md))
  other='[Deutsch](CHANGELOG-de.md)'if lang=='en'else'[English](CHANGELOG.md)'
  full='# Changelog\n\n'+other+'\n\n'+history(H,lang)
@@ -65,7 +66,7 @@ for lang in ['en','de']:
   (P/filename).write_text(text)
  state=D.get('publication_state','development')
  notice=('Release prepared; publication is pending.' if lang=='en' else 'Release vorbereitet; Veröffentlichung steht noch aus.') if state=='prepared' else (('Published release.' if lang=='en' else 'Veröffentlichter Release.') if state=='released' else ('Unpublished test build; not a production release.' if lang=='en' else 'Unveröffentlichter Teststand; keine Produktionsfreigabe.'))
- notes='# Brand Admin Schemes '+D['version']+'\n\n'+notice+'\n\n'+history(H[:1],lang)
+ notes='# Brand Admin Schemes '+D['version']+'\n\n'+history(H[:1],lang)
  notes+='\n'+('Requires WordPress 6.4+ and PHP 8.1+. Update from the WordPress Plugins screen or upload the release ZIP via Plugins → Add New → Upload Plugin. Branding, media and personal color choices are retained.' if lang=='en' else 'Benötigt WordPress 6.4+ und PHP 8.1+. Aktualisiere über die WordPress-Pluginseite oder lade das Release-ZIP unter Plugins → Installieren → Plugin hochladen hoch. Branding, Medien und persönliche Farbauswahl bleiben erhalten.')+'\n'
  notes+='\n'+('[Deutsch](RELEASE-NOTES-de.md)'if lang=='en'else'[English](RELEASE-NOTES.md)')+'\n'
  (P/('RELEASE-NOTES.md'if lang=='en'else'RELEASE-NOTES-de.md')).write_text(notes)

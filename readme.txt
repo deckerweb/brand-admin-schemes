@@ -3,7 +3,7 @@ Contributors: deckerweb
 Tags: admin colors, branding, login, favicon, gutenberg
 Requires at least: 6.4
 Requires PHP: 8.1
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ Brand colors for the WordPress admin, login, toolbar and browser tabs.
 
 == Description ==
 
-**Your colors. Your WordPress.** Turn a few brand colors into a familiar WordPress admin, a welcoming login screen, and browser tabs you can tell apart. Use WordPress / Site Editor, Elementor, Oxygen Classic, Core Framework, Bricks Builder, Automatic.css, or your own palette. Explore the mood and brand strength, preview, then save. No CSS homework.
+**Your colors. Your WordPress.** Turn a few brand colors into a familiar WordPress admin, a welcoming login screen, and browser tabs you can tell apart. Use WordPress / Site Editor, Elementor, Oxygen Classic, Breakdance, Oxygen 6+, Divi 5, Core Framework, Bricks Builder, Automatic.css, or your own palette. Explore the mood and brand strength, preview, then save. No CSS homework.
 
 
 [Website](https://deckerwebplugins.com/en/plugins/brand-admin-schemes/) · [Download](https://github.com/deckerweb/brand-admin-schemes/releases/latest) · [User guide](https://github.com/deckerweb/brand-admin-schemes/wiki/English) · [Deutsch](README-de.md)
@@ -86,6 +86,8 @@ Use **Colors & schemes** for palette sources, color mapping, atmosphere and save
 
 Breakdance 3+, Oxygen 6+ and Divi 5 supply saved literal solid colors. Unsupported transparency, gradients, responsive or dynamic references are omitted. Sources appear only when readable colors exist. Provider settings are never changed. Divi currently reads the active Divi 5 theme, including child themes; the standalone Divi Builder plugin is not part of this adapter.
 
+[Explore all five settings tabs](https://github.com/deckerweb/brand-admin-schemes/wiki/Settings-English) — Screenshots and practical steps for every tab, including draft recovery, review and network templates.
+
 == Frequently Asked Questions ==
 
 = Which color providers can I use? =
@@ -146,17 +148,13 @@ Solid HEX and comma-separated RGB colors are normalized to HEX. Translucent valu
 
 Under Installation environment, choose Administrators only (default, also after an update), All signed-in users with a toolbar, or Off. The choice applies to both frontend and backend. PHP/debug details remain administrator-only. The favicon environment marker has its own unchanged setting.
 
-== Screenshots ==
-
-1. Dedicated login settings with a live preview.
-
 == Changelog ==
 
 Seven recent versions; the Wiki and local full history retain all documented entries.
 
-= 1.3.0 (development) =
+= 1.3.0 =
 
-Release date not recorded
+
 
 * New: Read color variables and palettes from Breakdance, Oxygen 6+ and Divi 5.
 * New: View the saved WordPress login in a read-only dialog, alongside the link to open it in a new tab.
@@ -174,6 +172,7 @@ Release date not recorded
 * Improved: Summarize template adoption while preserving local images, website text, labels and audience rules.
 * Fixed: Center login notices, privacy links and language selection when centered content is selected. Form controls retain left alignment.
 * Fixed: Keep contrast adjustment buttons readable, including on narrow screens.
+* Misc: Successfully tested with WordPress 7.2.
 
 = 1.2.0 =
 

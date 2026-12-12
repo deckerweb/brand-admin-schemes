@@ -302,3 +302,10 @@ Branding, images and personal colors are retained. Temporary Undo and write lock
 ### Which native and builder palettes are available?
 
 WordPress / Site Editor reads the resolved theme and custom global palettes plus Core defaults. Elementor Free supplies system and custom colors from its active kit. Oxygen Classic 4.x supplies named global color sets. Sources are read only and isolated per website; translucent or dynamic color expressions are omitted.
+
+
+## Editing and recovery
+
+Switching tabs preserves one shared draft. Changes apply only after saving. Use **Review changes** before saving and the individual reset buttons to return a draft value to its default. After an accidental browser reload, review and explicitly restore the tab backup; a newer server revision permits export or discard only. A network-template update never replaces local branding automatically.
+
+[Explore all five settings tabs](https://github.com/deckerweb/brand-admin-schemes/wiki/Settings-English)

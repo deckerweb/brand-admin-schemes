@@ -6,6 +6,8 @@
 
 A named network template is available on subsites for review before saving.
 
+[Explore all five settings tabs](https://github.com/deckerweb/brand-admin-schemes/wiki/Settings-English)
+
 ## How does the new color dialog work?
 
 ![WordPress color dialog](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/color-picker-en.png)

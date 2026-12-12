@@ -4,7 +4,7 @@
     {
       "version": "1.3.0",
       "date": "",
-      "status": "development",
+      "status": "release",
       "entries": [
         {
           "category": "New",
@@ -101,6 +101,12 @@
           "en": "Keep contrast adjustment buttons readable, including on narrow screens.",
           "de_DE": "Kontrast-Aktionen auch auf schmalen Bildschirmen lesbar darstellen.",
           "de_DE_formal": "Kontrast-Aktionen auch auf schmalen Bildschirmen lesbar darstellen."
+        },
+        {
+          "category": "Misc",
+          "en": "Successfully tested with WordPress 7.2.",
+          "de_DE": "Erfolgreich mit WordPress 7.2 getestet.",
+          "de_DE_formal": "Erfolgreich mit WordPress 7.2 getestet."
         }
       ]
     },

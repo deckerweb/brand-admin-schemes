@@ -2,9 +2,9 @@
 
 [English](https://github.com/deckerweb/brand-admin-schemes/wiki/Changelog-English) · [Deutsch](https://github.com/deckerweb/brand-admin-schemes/wiki/Changelog-Deutsch)
 
-### 1.3.0 (Entwicklung)
+### 1.3.0
 
-Veröffentlichungsdatum nicht dokumentiert
+
 
 - **Neu:** Farbvariablen und Paletten aus Breakdance, Oxygen 6+ und Divi 5 lesen.
 - **Neu:** Gespeicherten WordPress-Login zusätzlich zum neuen Browser-Tab in einem nicht bedienbaren Vorschaudialog ansehen.
@@ -22,6 +22,7 @@ Veröffentlichungsdatum nicht dokumentiert
 - **Verbessert:** Vorlagenübernahme zusammenfassen und dabei lokale Bilder, Website-Texte, Kürzel und Sichtbarkeitseinstellungen erhalten.
 - **Behoben:** Login-Hinweise, Datenschutzlink und Sprachauswahl bei zentrierter Ausrichtung mittig darstellen; Formularfelder bleiben linksbündig.
 - **Behoben:** Kontrast-Aktionen auch auf schmalen Bildschirmen lesbar darstellen.
+- **Sonstiges:** Erfolgreich mit WordPress 7.2 getestet.
 
 ### 1.2.0
 

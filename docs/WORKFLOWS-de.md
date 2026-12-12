@@ -6,6 +6,8 @@
 
 Eine benannte Netzwerkvorlage steht auf Unterwebsites zur Prüfung vor dem Speichern bereit.
 
+[Alle fünf Einstellungs-Tabs kennenlernen](https://github.com/deckerweb/brand-admin-schemes/wiki/Settings-Deutsch)
+
 ## Wie funktioniert der neue Farbdialog?
 
 ![WordPress-Farbwähler](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/color-picker-de.png)

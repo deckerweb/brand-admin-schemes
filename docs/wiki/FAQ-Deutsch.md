@@ -302,3 +302,10 @@ Branding, Bilder und persönliche Farben bleiben erhalten. Temporäres Undo und 
 ### Welche nativen Paletten und Builder-Farben stehen zur Verfügung?
 
 WordPress / Website-Editor liest Theme-Farben, eigene globale Paletten und Core-Standardfarben. Elementor Free liefert Systemfarben und eigene Farben aus dem aktiven Kit. Oxygen Classic 4.x liefert benannte globale Farbsets. Quellen werden nur gelesen und je Website getrennt; teiltransparente oder dynamische Farbausdrücke entfallen.
+
+
+## Bearbeiten und Wiederherstellen
+
+Tabwechsel erhalten einen gemeinsamen Entwurf. Änderungen werden erst beim Speichern wirksam. Nutze **Änderungen prüfen** vor dem Speichern und einzelne Rücksetzknöpfe für Standardwerte im Entwurf. Nach versehentlichem Neuladen lässt sich die Tab-Sicherung prüfen und ausdrücklich wiederherstellen; bei neuerer Serverrevision bleiben Exportieren oder Verwerfen. Eine geänderte Netzwerkvorlage ersetzt lokales Branding nie automatisch.
+
+[Alle fünf Einstellungs-Tabs kennenlernen](https://github.com/deckerweb/brand-admin-schemes/wiki/Settings-Deutsch)
