@@ -75,7 +75,7 @@ You may retain the existing WordPress Site Icon on the frontend. Optional enviro
 
 ## Login and toolbar
 
-![Saved login design in brand colors](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-en.png)
+![Saved login design in brand colors](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-form-en.png)
 
 The login design follows your active palette. Choose a split or centered layout, then add an optional photo, logo, or small banner. The Site Icon, website title, and tagline provide useful defaults. Nine gradient choices and an optional quote complete the visual panel. Check Desktop, Tablet, and Mobile previews before saving.
 
@@ -168,7 +168,7 @@ Seven recent versions; the Wiki and local full history retain all documented ent
 
 ### 1.3.0
 
-
+2026-12-12
 
 - **New:** Read color variables and palettes from Breakdance, Oxygen 6+ and Divi 5.
 - **New:** View the saved WordPress login in a read-only dialog, alongside the link to open it in a new tab.

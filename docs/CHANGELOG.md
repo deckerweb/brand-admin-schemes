@@ -4,7 +4,7 @@
 
 ### 1.3.0
 
-
+2026-12-12
 
 - **New:** Read color variables and palettes from Breakdance, Oxygen 6+ and Divi 5.
 - **New:** View the saved WordPress login in a read-only dialog, alongside the link to open it in a new tab.

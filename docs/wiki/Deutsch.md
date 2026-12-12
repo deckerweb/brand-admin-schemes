@@ -97,7 +97,7 @@ Die Erkennung nutzt zuerst `wp_get_environment_type()`. Ein explizites `WP_ENVIR
 
 ## Login-Gestaltung
 
-![Gespeicherte Login-Gestaltung](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-de.png)
+![Gespeicherte Login-Gestaltung](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-form-de.png)
 
 Aktiviere **Login-Gestaltung** und wähle **Bild links**, **Bild rechts** oder **Zentriert**. Das Standardlayout zeigt eine große Bildfläche neben dem vorhandenen WordPress-Formular. Auf kleinen Bildschirmen wird daraus ein kurzer Bannerbereich über dem Formular. Das zentrierte Layout verwendet einen vollflächigen Verlauf. Die Formularseite lässt sich unabhängig linksbündig oder zentriert ausrichten; linksbündig ist Standard.
 

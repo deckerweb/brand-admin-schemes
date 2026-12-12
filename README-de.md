@@ -73,7 +73,7 @@ Im Frontend darf das vorhandene WordPress-Website-Icon erhalten bleiben. Optiona
 
 ## Login und Toolbar
 
-![Gespeicherte Login-Gestaltung in Markenfarben](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-de.png)
+![Gespeicherte Login-Gestaltung in Markenfarben](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-form-de.png)
 
 Die Login-Gestaltung folgt deiner aktiven Palette. Wähle ein geteiltes oder zentriertes Layout und ergänze optional Foto, Logo oder kleines Banner. Website-Icon, Websitetitel und Slogan liefern sinnvolle Vorgaben. Neun Verläufe und eine optionale Zitatbox gestalten die Bildfläche. Prüfe Desktop, Tablet und Mobil vor dem Speichern.
 
@@ -168,7 +168,7 @@ Sieben jüngste Versionen; Wiki und lokaler vollständiger Verlauf erhalten alle
 
 ### 1.3.0
 
-
+2026-12-12
 
 - **Neu:** Farbvariablen und Paletten aus Breakdance, Oxygen 6+ und Divi 5 lesen.
 - **Neu:** Gespeicherten WordPress-Login zusätzlich zum neuen Browser-Tab in einem nicht bedienbaren Vorschaudialog ansehen.

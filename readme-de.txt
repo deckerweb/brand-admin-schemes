@@ -152,7 +152,7 @@ Sieben jüngste Versionen; Wiki und lokaler vollständiger Verlauf erhalten alle
 
 = 1.3.0 =
 
-
+2026-12-12
 
 * Neu: Farbvariablen und Paletten aus Breakdance, Oxygen 6+ und Divi 5 lesen.
 * Neu: Gespeicherten WordPress-Login zusätzlich zum neuen Browser-Tab in einem nicht bedienbaren Vorschaudialog ansehen.

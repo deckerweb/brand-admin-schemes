@@ -100,7 +100,7 @@ Auto-detection trusts `wp_get_environment_type()` first. An explicitly configure
 
 ## Login design
 
-![Saved branded login](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-en.png)
+![Saved branded login](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/login-form-en.png)
 
 Open **Login design** below the environment controls. Enable the design, then choose **Image on the left**, **Image on the right**, or **Centered**. The default split layout gives a large visual panel to the image and a calm form area to the existing WordPress login form. On smaller screens the image becomes a short banner above the form. The centered layout uses a full-page gradient and a compact form. Independently choose left or centered alignment for the form-side content; left alignment is the default.
 

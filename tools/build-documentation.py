@@ -4,6 +4,8 @@ from pathlib import Path
 import json,re
 P=Path(__file__).resolve().parents[1]
 D=json.loads((P/'docs/source/content.json').read_text());H=D['history']
+category_order={name:index for index,name in enumerate(['New','Improved','Fixed','Misc'])}
+for release in H:release['entries'].sort(key=lambda entry:category_order[entry['category']])
 # Seven latest versions, expanded through two documented feature versions.
 count=7
 while count<len(H) and sum(1 for h in H[:count] if h['status']!='development' and h['version'].endswith('.0'))<2:count+=1
