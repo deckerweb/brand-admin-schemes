@@ -31,6 +31,7 @@ def text_readme(md):
  md=re.sub(r'^> .*\n','',md,flags=re.M)
  md=re.sub(r'^# [^\n]+\n','',md,flags=re.M)
  md=re.sub(r'^!\[.*\]\(.*\)\s*\n','',md,flags=re.M)
+ md=re.sub(r'^\[!\[.*\]\(.*\)\]\(.*\)\s*\n','',md,flags=re.M)
  md=re.sub(r'^\*\*Version:\*\*.*\n','',md,flags=re.M)
  md=re.sub(r'^<a name=.*\n','',md,flags=re.M)
  md=re.sub(r'^## (Contents|Inhaltsverzeichnis)\n.*?(?=^## )','',md,flags=re.M|re.S)

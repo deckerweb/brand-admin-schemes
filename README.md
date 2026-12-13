@@ -11,6 +11,7 @@
 ## Contents
 
 - [At a glance](#at-a-glance)
+- [Video walkthrough](#video-walkthrough)
 - [Installation and first scheme](#installation-and-first-scheme)
 - [Brand colors and admin schemes](#brand-colors-and-admin-schemes)
 - [Contextual browser tab icons](#contextual-browser-tab-icons)
@@ -34,6 +35,12 @@
 - **Spot the environment:** compact Local, Development, Staging, and Live badges on the frontend and backend toolbar, with matching colors and optional favicon markers.
 - **Work across projects:** JSON settings, agency ZIP packages with supported login images, source-color comparison, Undo, and unsaved-change reminders.
 - **Keep WordPress familiar:** optional default schemes, frontend toolbar colors, Gutenberg palette entries, bundled German translations, and regular WordPress updates.
+
+## Video walkthrough
+
+[![Watch the Brand Admin Schemes tour on YouTube](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+
+[Watch the tour on YouTube](https://www.youtube.com/watch?v=rgSSJfTdxaw) (English).
 
 ## See it in action
 

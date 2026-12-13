@@ -18,6 +18,12 @@ Wähle deine Sprache. Beide Anleitungen erklären Installation, Markenfarben, Lo
 | [FAQ by topic](https://github.com/deckerweb/brand-admin-schemes/wiki/FAQ-English) | [Fragen nach Themen](https://github.com/deckerweb/brand-admin-schemes/wiki/FAQ-Deutsch) |
 | [Full changelog](https://github.com/deckerweb/brand-admin-schemes/wiki/Changelog-English) | [Vollständiger Änderungsverlauf](https://github.com/deckerweb/brand-admin-schemes/wiki/Changelog-Deutsch) |
 
+## Video tour / Video-Rundgang
+
+[![Watch on YouTube / Auf YouTube ansehen](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+
+[Watch on YouTube / Auf YouTube ansehen](https://www.youtube.com/watch?v=rgSSJfTdxaw) · English / Englisch
+
 [Download / Releases](https://github.com/deckerweb/brand-admin-schemes/releases/latest) · [Questions / Fragen](https://github.com/deckerweb/brand-admin-schemes/issues)
 
 © 2022–2026 David Decker – DECKERWEB · GPL v2 or later

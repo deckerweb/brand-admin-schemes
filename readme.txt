@@ -27,6 +27,10 @@ Brand colors for the WordPress admin, login, toolbar and browser tabs.
 * Work across projects: JSON settings, agency ZIP packages with supported login images, source-color comparison, Undo, and unsaved-change reminders.
 * Keep WordPress familiar: optional default schemes, frontend toolbar colors, Gutenberg palette entries, bundled German translations, and regular WordPress updates.
 
+== Video walkthrough ==
+
+[Watch the tour on YouTube](https://www.youtube.com/watch?v=rgSSJfTdxaw) (English).
+
 == See it in action ==
 
 Choose a source palette, review the colors, and save your own admin scheme.

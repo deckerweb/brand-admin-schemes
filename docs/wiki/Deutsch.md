@@ -9,6 +9,13 @@ Die praktische Anleitung zu Brand Admin Schemes 1.3.0. Springe über das Inhalts
 Benötigt WordPress 6.4+ und PHP 8.1+. Enthält Library 1.3.0 und Updater 2.4.0.
 
 
+## Video-Rundgang
+
+[![Den Rundgang durch Brand Admin Schemes auf YouTube ansehen](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+
+[Video auf YouTube ansehen](https://www.youtube.com/watch?v=rgSSJfTdxaw) (Englisch).
+
+
 ![Markenfarben und verfügbare Quellpaletten](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/docs/screenshots/settings-colors-de.png)
 
 ## Einstellungs-Tabs

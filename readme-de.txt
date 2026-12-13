@@ -27,6 +27,10 @@ Markenfarben für WordPress-Admin, Login, Toolbar und Browser-Tabs.
 * Projekte leichter betreuen: JSON-Einstellungen, Agentur-ZIP mit unterstützten Login-Bildern, Vergleich geänderter Quellfarben, Rücknahme und Hinweise auf ungespeicherte Änderungen.
 * WordPress vertraut bedienen: optionale Standardschemas, Frontend-Toolbarfarben, Gutenberg-Palette, mitgelieferte deutsche Übersetzungen und reguläre WordPress-Updates.
 
+== Video-Rundgang ==
+
+[Video auf YouTube ansehen](https://www.youtube.com/watch?v=rgSSJfTdxaw) (Englisch).
+
 == So sieht es aus ==
 
 Wähle eine Farbquelle, prüfe die Farben und speichere Dein eigenes Admin-Schema.

@@ -11,6 +11,7 @@
 ## Inhaltsverzeichnis
 
 - [Auf einen Blick](#auf-einen-blick)
+- [Video-Rundgang](#video-rundgang)
 - [Installation und erstes Schema](#installation-und-erstes-schema)
 - [Markenfarben und Adminschemas](#markenfarben-und-adminschemas)
 - [Favicons für Browser-Tabs](#favicons-fuer-browser-tabs)
@@ -34,6 +35,12 @@
 - **Die Umgebung im Blick behalten:** kompakte Badges für Lokal, Entwicklung, Staging und Live in der Frontend- und Backend-Toolbar, mit passenden Farben und optionalen Favicon-Markern.
 - **Projekte leichter betreuen:** JSON-Einstellungen, Agentur-ZIP mit unterstützten Login-Bildern, Vergleich geänderter Quellfarben, Rücknahme und Hinweise auf ungespeicherte Änderungen.
 - **WordPress vertraut bedienen:** optionale Standardschemas, Frontend-Toolbarfarben, Gutenberg-Palette, mitgelieferte deutsche Übersetzungen und reguläre WordPress-Updates.
+
+## Video-Rundgang
+
+[![Den Rundgang durch Brand Admin Schemes auf YouTube ansehen](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+
+[Video auf YouTube ansehen](https://www.youtube.com/watch?v=rgSSJfTdxaw) (Englisch).
 
 ## So sieht es aus
 
