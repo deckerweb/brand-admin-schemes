@@ -11,7 +11,7 @@ Requires WordPress 6.4+ and PHP 8.1+. Includes Library 1.3.0 and Updater 2.4.0.
 
 ## Video walkthrough
 
-[![Watch the Brand Admin Schemes tour on YouTube](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+[![Watch the Brand Admin Schemes tour on YouTube](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/assets-github/video-preview.svg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
 
 [Watch the tour on YouTube](https://www.youtube.com/watch?v=rgSSJfTdxaw) (English).
 

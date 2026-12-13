@@ -38,7 +38,7 @@
 
 ## Video walkthrough
 
-[![Watch the Brand Admin Schemes tour on YouTube](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+[![Watch the Brand Admin Schemes tour on YouTube](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/assets-github/video-preview.svg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
 
 [Watch the tour on YouTube](https://www.youtube.com/watch?v=rgSSJfTdxaw) (English).
 

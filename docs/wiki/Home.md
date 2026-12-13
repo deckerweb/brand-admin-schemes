@@ -20,7 +20,7 @@ Wähle deine Sprache. Beide Anleitungen erklären Installation, Markenfarben, Lo
 
 ## Video tour / Video-Rundgang
 
-[![Watch on YouTube / Auf YouTube ansehen](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+[![Watch on YouTube / Auf YouTube ansehen](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/assets-github/video-preview.svg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
 
 [Watch on YouTube / Auf YouTube ansehen](https://www.youtube.com/watch?v=rgSSJfTdxaw) · English / Englisch
 

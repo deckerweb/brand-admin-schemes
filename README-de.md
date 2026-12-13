@@ -38,7 +38,7 @@
 
 ## Video-Rundgang
 
-[![Den Rundgang durch Brand Admin Schemes auf YouTube ansehen](https://i.ytimg.com/vi/rgSSJfTdxaw/maxresdefault.jpg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
+[![Den Rundgang durch Brand Admin Schemes auf YouTube ansehen](https://raw.githubusercontent.com/deckerweb/brand-admin-schemes/main/assets-github/video-preview.svg)](https://www.youtube.com/watch?v=rgSSJfTdxaw)
 
 [Video auf YouTube ansehen](https://www.youtube.com/watch?v=rgSSJfTdxaw) (Englisch).
 
